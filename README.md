@@ -2,9 +2,9 @@
 
 <a href="https://timelordraps.github.io/TimeLordRaps/"><img src="https://raw.githubusercontent.com/TimeLordRaps/TimeLordRaps/chronos/banner.svg" width="830" alt="TIMELORD RAPS. Tyler Roost: independent researcher, systems architect and creative technologist. Auditable AI, formal tools, interactive media."></a>
 
-**Independent researcher, systems architect, and creative technologist**
+**TimeLord · Founder of VSTD Labs · Computational alchemist & meta-memetic systems architect**
 
-I build auditable AI systems, formal tools, and interactive media—turning ambitious ideas into inspectable, reproducible work.
+I turn models into mechanisms, mechanisms into evidence, and evidence into reusable knowledge. The Chronosphere is my computational grimoire: a living map of research, recursion, and creative witchcraft.
 
 <a href="https://timelordraps.github.io/TimeLordRaps/"><img src="https://raw.githubusercontent.com/TimeLordRaps/TimeLordRaps/chronos/pill-enter.svg" height="36" alt="Enter the Chronosphere"></a>&nbsp; <a href="https://github.com/TimeLordRaps?tab=repositories"><img src="https://raw.githubusercontent.com/TimeLordRaps/TimeLordRaps/chronos/pill-repos.svg" height="36" alt="Repositories"></a>&nbsp; <a href="https://github.com/sponsors/TimeLordRaps"><img src="https://raw.githubusercontent.com/TimeLordRaps/TimeLordRaps/chronos/pill-sponsor.svg" height="36" alt="Sponsor"></a>&nbsp; <a href="https://soundcloud.com/timelordraps"><img src="https://raw.githubusercontent.com/TimeLordRaps/TimeLordRaps/chronos/pill-music.svg" height="36" alt="Music"></a>
 
@@ -20,9 +20,10 @@ I build auditable AI systems, formal tools, and interactive media—turning ambi
 
 > I build things that shouldn’t exist yet. Then I make them rigorous.
 
-## Focus
+## ☉ The central working
 
-- **Auditable AI and verification:** tools that bind computational claims to evidence, checking mechanisms, provenance, and explicit limits.
+- **Verifier — my daily fixed point:** at least one agent continuously works on its development. **Auditable AI and verification:** tools that bind computational claims to evidence, checking mechanisms, provenance, and explicit limits.
+- **Executable simulator extraction:** I developed a model-to-simulator technique for CellGemma and am extending it to Biohub ESM, targeting faster inference with measured fidelity.
 - **Formal and mathematical systems:** executable research across Lean, ordinal arithmetic, logic, and the broader hyperfield ecosystem.
 - **Creative technology:** AI-assisted games, music systems, creator tools, and experiments that make difficult ideas tangible.
 
@@ -31,14 +32,21 @@ I build auditable AI systems, formal tools, and interactive media—turning ambi
 | Project | What it does |
 |---|---|
 | [Verifier](https://github.com/TimeLordRaps/verifier) | Implements the Verifier Standard (VSTD) for portable, bounded, refutable computational evidence and provenance graphs. |
-| [Lean4 Explainer](https://github.com/TimeLordRaps/lean4-explainer) | Builds navigable proofsites from Lean 4 code using an explanation layer designed for higher-order specificity. |
+| CellGemma | Initial application of executable simulator extraction. |
+| Biohub ESM | Active extension of the extraction technique; evaluation in progress. |
+| [Idle Superintelligence](https://idle-superintelligence.com) | Playable exploration of AI development. |
 | [Hyperfields](https://github.com/TimeLordRaps/hyperfields) | Provides a Lean 4-checked, source-pinned map of the public hyperfield ecosystem. |
 | [Hypermath](https://github.com/TimeLordRaps/hypermath) | Develops a formal universe from one primitive operation, with a Lean translation and explicit open proof obligations. |
 | [Ordinatics](https://github.com/TimeLordRaps/ordinatics) | Explores exact ordinal arithmetic and bounded typed satisfaction in an ordinal-first computational framework. |
 
-## Working principles
+## ☽ Dormant workings
 
-- Evidence before confidence.
+[Lean4 Explainer](https://github.com/TimeLordRaps/lean4-explainer) — no longer actively maintained; preserved for possible revival when the mathematical landscape is sufficiently resolved.
+
+## ⟡ Working principles
+
+- Evidence before confidence. A sigil is not a certificate; a claim must survive its checks.
+- Meta-memetics: make useful ideas reproducible, transmissible, and corrigible.
 - Reproducible artifacts before broad claims.
 - Open obligations and unknowns stated plainly.
 - Ambitious ideas paired with mechanisms that can be inspected, tested, and challenged.
