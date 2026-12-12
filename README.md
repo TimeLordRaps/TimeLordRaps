@@ -32,12 +32,20 @@ I turn models into mechanisms, mechanisms into evidence, and evidence into reusa
 | Project | What it does |
 |---|---|
 | [Verifier](https://github.com/TimeLordRaps/verifier) | Implements the Verifier Standard (VSTD) for portable, bounded, refutable computational evidence and provenance graphs. |
-| CellGemma | Initial application of executable simulator extraction. |
-| Biohub ESM | Active extension of the extraction technique; evaluation in progress. |
+| [CellGemma+](https://github.com/TimeLordRaps/cellgemma-plus) | Initial application of my technique for extracting executable simulators from deep learning models, targeting faster inference. |
+| [Biohub ESM · ESMFold2 Simulator](https://github.com/TimeLordRaps/esmfold2-simulator) | Active extension of the executable-simulator extraction technique to ESM; evaluation in progress. |
 | [Idle Superintelligence](https://idle-superintelligence.com) | Playable exploration of AI development. |
 | [Hyperfields](https://github.com/TimeLordRaps/hyperfields) | Provides a Lean 4-checked, source-pinned map of the public hyperfield ecosystem. |
 | [Hypermath](https://github.com/TimeLordRaps/hypermath) | Develops a formal universe from one primitive operation, with a Lean translation and explicit open proof obligations. |
 | [Ordinatics](https://github.com/TimeLordRaps/ordinatics) | Explores exact ordinal arithmetic and bounded typed satisfaction in an ordinal-first computational framework. |
+
+## ☽ Public-facing initiatives
+
+These are public project experiences; the underlying repositories are not the point of entry.
+
+- [Cannabis Done Right](https://timelordraps.github.io/cannabis-done-right/)
+- [Race to Unpause Menopause](https://timelordraps.github.io/race-to-unpause-menopause/)
+- [Race to Walk Again](https://timelordraps.github.io/race-to-walk-again/)
 
 ## ☽ Dormant workings
 
