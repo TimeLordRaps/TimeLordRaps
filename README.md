@@ -32,12 +32,13 @@ My principal research undertaking. At least one agent is continuously dedicated 
 
 ## ☿ Transmutation · Executable simulator extraction
 
-Extracting executable simulators from deep learning models to accelerate inference while evaluating fidelity.
+Zero-SGD, specification-first, fail-closed trace-gated simulator extraction from frozen scientific foundation models (building on weight-compiled execution / Program-As-Weights in Zhang et al. 2026, RASP, Tracr, and looped transformers).
 
 | Research artifact | Working |
 | :--- | :--- |
-| [**CellGemma+**](https://github.com/TimeLordRaps/cellgemma-plus) | Initial application of my extraction technique. |
-| [**ESMFold2 Simulator**](https://github.com/TimeLordRaps/esmfold2-simulator) | Extending the technique to Biohub ESM; evaluation in progress. |
+| [**CellGemma+ / CellSim**](https://github.com/TimeLordRaps/cellgemma-plus) | Perturbation transcriptomics & trace-gated virtual cell extracted from `google/cellgemma-e4b`. |
+| [**ESMFold2 Simulator**](https://github.com/TimeLordRaps/esmfold2-simulator) | Pairwise residue energy landscape extracted from Biohub `ESMFold2`; validated on ubiquitin & 30 post-cutoff folds. |
+| [**Universal Brain Sim**](https://github.com/TimeLordRaps/universal-brain-sim) | 407-region human connectome & Hopf neural-mass simulator extracted from Meta FAIR `facebook/universal-brain-*` ([HF](https://huggingface.co/TimeLordRaps/universal-brain-sim) · [Live Demo](https://timelordraps.github.io/universal-brain-sim/)). |
 
 ## ✦ The research constellation
 
