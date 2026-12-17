@@ -1,10 +1,11 @@
+import { ORRERY, orbitalRadius } from '../../site/lib/orbital-map.mjs';
 import { hash32, mulberry32 } from '../../site/lib/rng.mjs';
 import { num, esc, svgDoc, PAL, cardDefs, card, label } from './common.mjs';
 
 const COLORS = ['#ffc857','#46e0ff','#4ff0b4','#a287ff','#ff5f9e','#ff9f45','#8fb8ff','#a1e371'];
-export const orbitDisk = (lines,max) => Number.isSafeInteger(lines) && lines>0 && max>0 ? 23*Math.sqrt(lines/max) : 0;
+export const orbitDisk = (lines,max) => Number.isSafeInteger(lines) && lines>0 && max>0 ? ORRERY.sunRadius*Math.sqrt(lines/max) : 0;
 export function renderProfileSky({planets,winner,linesByRepo}) {
-  const w=830,h=350,cx=415,cy=174,tilt=-11;
+  const {width:w,height:h,cx,cy,tilt}=ORRERY;
   const metric=(name)=>Object.hasOwn(linesByRepo ?? {},name) ? linesByRepo[name] : null;
   const max=Math.max(winner?.lines??0,...planets.map(p=>metric(p.name)??0));
   const bg=mulberry32(1977);
@@ -13,7 +14,7 @@ export function renderProfileSky({planets,winner,linesByRepo}) {
   const defs=cardDefs('sky')+'<radialGradient id="sunGlow"><stop offset="0" stop-color="#ffeb9c" stop-opacity=".65"/><stop offset="1" stop-color="#ffc857" stop-opacity="0"/></radialGradient><radialGradient id="sunBody" cx="34%" cy="28%"><stop offset="0" stop-color="#fff6cb"/><stop offset="1" stop-color="#e99b35"/></radialGradient>';
   const rings=[]; const worlds=[];
   planets.forEach((repo,i)=>{
-    const rx=63+i*39, ry=24+i*10.6;
+    const [rx,ry]=orbitalRadius(i);
     const color=COLORS[i];
     const period=10+i*3.3, phase=(hash32(repo.name)%1000)/1000;
     const n=metric(repo.name), r=orbitDisk(n,max);

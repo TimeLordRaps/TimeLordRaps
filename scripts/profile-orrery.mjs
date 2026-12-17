@@ -11,7 +11,7 @@ const LAST = '<!-- profile-orrery:end -->';
 const DIR = 'docs/profile-planets';
 const cleanName = (s) => typeof s === 'string' && /^[A-Za-z0-9_.-]+$/.test(s) && s !== '.' && s !== '..';
 
-const asset = (file, svg) => `${file}?v=${createHash('sha256').update(svg).digest('hex').slice(0,12)}`;
+const versionOf=(svg)=>createHash('sha256').update(svg).digest('hex').slice(0,12);
 const lastUpdate = (r) => r.pushedAt ?? r.createdAt ?? '';
 
 function rankedPublicRepos(data, owner) {
@@ -48,10 +48,11 @@ export function renderProfileOrrery(readme, data, owner, linesByRepo, winner) {
   const planets = featuredPlanets(data, owner);
   const file=`${DIR}/orrery.svg`;
   const sky=renderProfileSky({planets,winner,linesByRepo});
-  const image=`[![Full-width animated Repo Orrery](${asset(file,sky)})](https://${owner.toLowerCase()}.github.io/${owner}/#inst-orrery "Open interactive orbital view")`;
+  const artworkVersion=versionOf(sky);
+  const image=`<a href="https://${owner.toLowerCase()}.github.io/${owner}/orrery-hit.html#${artworkVersion}" title="Click the Sun or an orbit to open its repo"><img alt="Full-width animated Repo Orrery" src="${file}?v=${artworkVersion}" width="830" ismap="ismap"></a>`;
   const notes = planets.map((repo,i) => `- [${repo.name}](${repo.url}): ${describePlanet(repo,i+1,linesByRepo && Object.hasOwn(linesByRepo,repo.name) ? linesByRepo[repo.name] : null)}`);
   const stats='<details>\n<summary>Planet links and updates</summary>\n\n'+notes.join('\n')+'\n\n</details>';
-  return { readme: readme.slice(0,start+FIRST.length)+'\n\n'+image+'\n\n'+stats+'\n\n'+readme.slice(end),files:new Map([[file,sky]]) };
+  return { readme: readme.slice(0,start+FIRST.length)+'\n\n'+image+'\n\n'+stats+'\n\n'+readme.slice(end),files:new Map([[file,sky]]),artworkVersion };
 }
 
 export function renderSun(readme, result, owner, total) {
@@ -94,7 +95,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.ar
     const {winner}=work;
     const planets=featuredPlanets(data,cfg.login);
     const stats=Object.fromEntries(planets.filter(r=>Object.hasOwn(work.linesByRepo,r.name)).map(r=>[r.name,work.linesByRepo[r.name]]));
-    await fs.writeFile(`${DIR}/orbit-data.json`,JSON.stringify({sun:winner,planets:planets.map(r=>r.name),linesByRepo:stats})+'\n');
+    await fs.writeFile(`${DIR}/orbit-data.json`,JSON.stringify({artworkVersion:result.artworkVersion,sun:winner,planets:planets.map(r=>r.name),linesByRepo:stats})+'\n');
     const sun = renderSun(result.readme, winner, cfg.login, work.total);
     result.readme = sun.readme;
     console.log(winner ? `Public 30-day line-work Sun: ${winner.name} (${winner.lines} lines)` : 'No qualifying public line-work in this window');

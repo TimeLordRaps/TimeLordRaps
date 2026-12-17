@@ -42,6 +42,7 @@ test('the full-width artwork has eight real orbits and shares a proportional sca
   assert.match(svg,/prefers-reduced-motion/);
   assert.equal(orbitDisk(25,100),orbitDisk(100,100)/2);
   assert.equal(orbitDisk(0,100),0);
-  assert.equal((readme.match(/!\[/g)??[]).length,1);
+  assert.equal((readme.match(/<img /g)??[]).length,1);
+  assert.match(readme,/ismap="ismap"/);
   assert.match(readme,/<summary>Planet links and updates<\/summary>/);
 });

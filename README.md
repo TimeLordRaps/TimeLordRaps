@@ -14,7 +14,7 @@ I turn models into mechanisms, mechanisms into evidence, and evidence into reusa
 
 <!-- profile-orrery:start -->
 
-[![Full-width animated Repo Orrery](docs/profile-planets/orrery.svg?v=88eafa7d3522)](https://timelordraps.github.io/TimeLordRaps/#inst-orrery "Open interactive orbital view")
+<a href="https://timelordraps.github.io/TimeLordRaps/orrery-hit.html#88eafa7d3522" title="Click the Sun or an orbit to open its repo"><img alt="Full-width animated Repo Orrery" src="docs/profile-planets/orrery.svg?v=88eafa7d3522" width="830" ismap="ismap"></a>
 
 <details>
 <summary>Planet links and updates</summary>
@@ -43,7 +43,7 @@ I turn models into mechanisms, mechanisms into evidence, and evidence into reusa
 
 <!-- profile-sun:end -->
 
-The eight planets are your latest pushes to public projects. The Sun and planet disks share one scale: area represents lines changed in the past 30 days. The Sun can also be a planet. The counts and rankings refresh daily. The image opens the interactive version, where each body links to its own repository.
+The eight planets are your latest pushes to public projects. The Sun and planet disks share one scale: area represents lines changed in the past 30 days. The Sun can also be a planet. The counts and rankings refresh daily. Click the Sun or an orbital ring to open its repository. If the click doesn’t resolve to a single ring, the [interactive view](https://timelordraps.github.io/TimeLordRaps/#inst-orrery) opens.
 
 </details>
 

@@ -30,14 +30,18 @@ export async function loadProfile() {
   // the bundled copy is requested at the same time, so a slow or blocked network only ever costs
   // the short wait for the live snapshot
   const bundled = getJson(bundledUrl, 6000);
-  const workUrl = `https://raw.githubusercontent.com/${CONFIG.login}/${CONFIG.login}/main/docs/profile-planets/orbit-data.json`;
-  const [live, orbitalWork] = await Promise.all([getJson(liveUrl, 2500),getJson(workUrl, 2500, (d)=>
-    !!d && Array.isArray(d.planets) && d.planets.length <= 8 && d.planets.every(n=>typeof n==='string')
-    && d.linesByRepo && typeof d.linesByRepo==='object'
-    && (!d.sun || (typeof d.sun.name==='string' && Number.isSafeInteger(d.sun.lines) && d.sun.lines>0))
-  )]);
+  const [live, orbitalWork] = await Promise.all([getJson(liveUrl, 2500),loadOrbitalWork()]);
+
   if (live) return { data: { ...live, orbitalWork }, source: 'live' };
   const data = await bundled;
   if (data) return { data: { ...data, orbitalWork }, source: 'bundled' };
   throw new Error('no profile data available');
+}
+
+export function loadOrbitalWork(timeout = 2500) {
+  const workUrl = `https://raw.githubusercontent.com/${CONFIG.login}/${CONFIG.login}/main/docs/profile-planets/orbit-data.json`;
+  return getJson(workUrl, timeout, (d) =>
+    !!d && Array.isArray(d.planets) && d.planets.length <= 8 && d.planets.every(n=>typeof n==='string')
+    && d.linesByRepo && typeof d.linesByRepo==='object'
+    && (!d.sun || (typeof d.sun.name==='string' && Number.isSafeInteger(d.sun.lines) && d.sun.lines>0)));
 }
