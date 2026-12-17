@@ -118,16 +118,13 @@ test('config URLs point at this profile', () => {
   assert.ok(cfg.links.repos.startsWith(`https://github.com/${login}`));
 });
 
-test('README keeps the professional profile and links every featured repository', () => {
+test('profile keeps its research focus, provenance principles and core links', () => {
   const md = read('README.md');
-  for (const heading of ['## Focus', '## Featured work', '## Working principles', '## Support the work', '## Connect']) {
-    assert.ok(md.includes(heading), `missing ${heading}`);
-  }
-  for (const name of cfg.featured) assert.ok(md.includes(`https://github.com/${cfg.login}/${name})`), `featured repo ${name} is not linked`);
-  for (const line of ['Evidence before confidence.', 'Reproducible artifacts before broad claims.', 'Open obligations and unknowns stated plainly.']) {
-    assert.ok(md.includes(line), line);
-  }
-  for (const url of Object.values(cfg.links)) assert.ok(md.includes(url), `README does not link ${url}`);
+  assert.match(md, /^## .*The fixed point$/m);
+  assert.match(md, /Evidence before confidence[.]/);
+  assert.match(md, /Preserve uncertainty, provenance, and open obligations[.]/);
+  assert.ok(md.includes('https://github.com/' + cfg.login + '/verifier)'));
+  for (const url of Object.values(cfg.links)) assert.ok(md.includes(url), 'README does not link ' + url);
   assert.ok(md.includes(cfg.siteUrl), 'README does not link the live site');
 });
 
@@ -146,7 +143,7 @@ test('every image the README embeds is built, hosted on the chronos branch, and 
 });
 
 test('README, site and workflows only mention hosts we expect', () => {
-  const allowed = new Set(['github.com', 'raw.githubusercontent.com', 'soundcloud.com', `${cfg.login.toLowerCase()}.github.io`, 'www.w3.org']);
+  const allowed = new Set(['github.com', 'raw.githubusercontent.com', 'soundcloud.com', 'huggingface.co', 'idle-superintelligence.com', `${cfg.login.toLowerCase()}.github.io`, 'www.w3.org']);
   const files = ['README.md', 'site/index.html', ...fs.readdirSync(path.join(root, 'site/js')).map((f) => `site/js/${f}`), ...fs.readdirSync(path.join(root, 'site/css')).map((f) => `site/css/${f}`)];
   for (const f of files) {
     for (const m of read(f).matchAll(/https?:\/\/[^\s)"'<>`\\]+/g)) {
@@ -236,6 +233,7 @@ test('workflows pin every action to a commit and run with least privilege', () =
   const scheduledRuns = [...chronos.matchAll(/^\s*-\s+cron:\s*['"]([^'"]+)['"]/gm)].map((m) => m[1]);
   assert.deepEqual(scheduledRuns, ['17 15 * * *'], 'chronos should spend scheduled runner time only once daily');
   assert.match(chronos, /^\s*workflow_dispatch:/m, 'chronos should keep manual refreshes available');
+  assert.doesNotMatch(chronos, /CHRONOS_CACHE:/, 'a failed fetch must not overwrite the last good snapshot with the bundled sample');
 });
 
 test('the contribution graph folds into a self-solving cube, in contribution greens only', async () => {

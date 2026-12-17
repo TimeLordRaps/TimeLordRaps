@@ -235,3 +235,10 @@ button, .btn { font: inherit; }
   .live-dot { animation: none; }
   .work-card, .toast, .tagline { transition: none; }
 }
+
+/* Text alternative and complete directory for the animated orrery. */
+.repo-catalog { margin: 16px 0; padding: 14px 18px; }
+.repo-catalog summary { cursor: pointer; font-weight: 700; }
+.repo-catalog ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 6px 24px; padding-inline-start: 1.3em; }
+.repo-catalog li { overflow-wrap: anywhere; }
+.repo-catalog a { text-decoration: underline; text-underline-offset: .18em; }

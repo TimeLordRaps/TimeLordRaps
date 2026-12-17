@@ -20,6 +20,8 @@ on:
       - 'scripts/**'
       - 'site/lib/**'
       - 'site/data/**'
+      - 'test/**'
+      - 'README.md'
       - 'profile.config.json'
       - 'package.json'
       - '.github/workflows/chronos.yml'
@@ -48,8 +50,7 @@ jobs:
       - name: Build the scenes from live data
         env:
           GITHUB_TOKEN: ${{ secrets.CHRONOS_TOKEN || secrets.GITHUB_TOKEN }}
-          # If the API is unreachable, fall back to the snapshot that ships with the repo
-          CHRONOS_CACHE: site/data/profile.sample.json
+          # On a failed fetch, leave the last successful public snapshot intact.
         run: node scripts/build.mjs
 
       - name: Publish to the chronos branch

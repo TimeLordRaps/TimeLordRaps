@@ -134,9 +134,8 @@ defineInstrument({
   size: 'wide tall',
   label: 'Orrery: the most recently pushed repositories orbit closest to the sun; older ones sit in an outer belt.',
   init(app) {
-    const repos = app.data.repos
-      .filter((r) => r.name !== CONFIG.login && !r.fork && !r.archived)
-      .sort((a, b) => (a.pushedAt < b.pushedAt ? 1 : -1));
+    const repos = [...app.data.repos].sort((a, b) =>
+      (b.pushedAt ?? b.createdAt ?? '').localeCompare(a.pushedAt ?? a.createdAt ?? '') || a.name.localeCompare(b.name));
     const planets = repos.slice(0, 7).map((r, i) => {
       const rx = 30 + i * 13.2;
       return {

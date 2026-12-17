@@ -124,6 +124,29 @@ function buildTimeMachine(app) {
   return render;
 }
 
+function fillRepoCatalog(app) {
+  const list = $('#repoCatalogList');
+  const repos = [...app.data.repos].sort((a, b) =>
+    (b.createdAt ?? '').localeCompare(a.createdAt ?? '') || a.name.localeCompare(b.name));
+  for (const r of repos) {
+    if (!/^[A-Za-z0-9_.-]+$/.test(r.name) || r.name === '.' || r.name === '..') continue;
+    const li = document.createElement('li');
+    const link = document.createElement('a');
+    link.href = 'https://github.com/' + CONFIG.login + '/' + encodeURIComponent(r.name);
+    link.textContent = r.name;
+    const flag = [r.fork ? 'Fork' : '', r.archived ? 'Archived' : ''].filter(Boolean).join(', ');
+    li.append(link);
+    if (flag) li.append(' (' + flag + ')');
+    list.append(li);
+  }
+  $('#repoCatalogSummary').textContent = 'Browse all ' + list.children.length + ' public repositories';
+  const stamp = new Date(app.data.generatedAt);
+  const date = Number.isFinite(stamp.getTime()) ? stamp.toISOString().slice(0, 10) : 'unknown date';
+  $('#repoCatalogStatus').textContent = app.source === 'live'
+    ? 'Newest created first. GitHub snapshot: ' + date + ' UTC. Refreshes daily.'
+    : 'Showing the bundled snapshot (' + date + ' UTC). Check GitHub for the current list.';
+}
+
 function fillWorkStats(data) {
   for (const li of document.querySelectorAll('[data-repo]')) {
     const r = data.repos.find((x) => x.name.toLowerCase() === li.dataset.repo);
@@ -211,6 +234,7 @@ async function boot() {
 
   app.stars = new Starfield($('#stars'), app.reduced);
   rotateTaglines(app);
+  fillRepoCatalog(app);
   fillWorkStats(app.data);
   fillStats(app.data);
 

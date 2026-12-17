@@ -92,12 +92,11 @@ function orbitTrack(rx, ry, n) {
   return out;
 }
 
-function orreryCard(x0, { cfg, data, now }) {
+function orreryCard(x0, { data }) {
   const cx = x0 + 135;
   const cy = 136;
-  const repos = data.repos
-    .filter((r) => r.name !== cfg.login && !r.fork && !r.archived)
-    .sort((a, b) => (a.pushedAt < b.pushedAt ? 1 : -1))
+  const repos = [...data.repos]
+    .sort((a, b) => (b.pushedAt ?? b.createdAt ?? '').localeCompare(a.pushedAt ?? a.createdAt ?? '') || a.name.localeCompare(b.name))
     .slice(0, 7);
 
   const tilt = -14;
@@ -158,7 +157,7 @@ function orreryCard(x0, { cfg, data, now }) {
   const body =
     card('i', x0, 0, CARD_W, H) +
     text(x0 + 18, 29, 'REPO ORRERY', { size: 10.5, fill: PAL.gold, spacing: 0.2, weight: 700 }) +
-    text(x0 + CARD_W - 18, 29, `${repos.length} ORBITS`, { size: 9.5, fill: PAL.faint, anchor: 'end' }) +
+    text(x0 + CARD_W - 18, 29, `${repos.length} OF ${data.repos.length}`, { size: 9.5, fill: PAL.faint, anchor: 'end' }) +
     `<g clip-path="url(#oclip)"><g transform="translate(${cx} ${cy}) rotate(${tilt})">${rings}${planets}` +
     `<circle class="sun" r="17" fill="url(#osun)"/><path d="${rays}" stroke="${PAL.gold}" stroke-width="1.2" stroke-linecap="round" opacity=".8"><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="40s" repeatCount="indefinite"/></path><circle r="6" fill="#fff6d6"/></g></g>` +
     text(x0 + 18, H - 22, 'INNER ORBIT = FRESHEST PUSH', { size: 9.5, fill: PAL.dim });
