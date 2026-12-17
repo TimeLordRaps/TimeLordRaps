@@ -39,7 +39,7 @@ I turn models into mechanisms, mechanisms into evidence, and evidence into reusa
 
 **Sun, most active over the past 30 days:** [verifier](https://github.com/TimeLordRaps/verifier) · 987,596 lines changed
 
-**Across public repos:** +1,092,342 additions / −499,719 deletions in the past 30 days.
+**Across public repos:** +1,092,468 additions / −499,736 deletions in the past 30 days.
 
 <!-- profile-sun:end -->
 
