@@ -1,3 +1,4 @@
+import { PLANET_LIMIT, SUN_AREA_MULTIPLIER } from '../lib/orbital-map.mjs';
 // The instrument bay. Every instrument is a small object registered with defineInstrument():
 //
 //   defineInstrument({
@@ -155,7 +156,7 @@ defineInstrument({
     const work=app.data.orbitalWork;
     const byName=new Map(repos.map(r=>[r.name,r]));
     const ordered=work?.planets?.map(name=>byName.get(name)).filter(Boolean);
-    const featured=ordered?.length===Math.min(8,repos.length)?ordered:repos.slice(0,8);
+    const featured=ordered ? ordered.slice(0,PLANET_LIMIT) : repos.slice(0,8);
     const picked=new Set(featured.map(r=>r.name));
     const count=(name)=>Number.isSafeInteger(work?.linesByRepo?.[name]) && work.linesByRepo[name]>=0 ? work.linesByRepo[name]:null;
     const sun=work?.sun && repoHref(work.sun.name) ? {
@@ -163,7 +164,7 @@ defineInstrument({
     } : null;
     const max=Math.max(1,sun?.lines??0,...featured.map(r=>count(r.name)??0));
     const planets = featured.map((r, i) => {
-      const rx = 28 + i * 13.1, lines=count(r.name);
+      const rx = 37 + (91*i)/Math.max(1,featured.length-1), lines=count(r.name);
       return {
         r, rank:i+1, lines, rx, ry: rx * 0.58, period: 14 * (rx / 30) ** 1.45, phase: (hash32(r.name) % 1000) / 1000,
         size: lines==null ? 3.5 : 10*Math.sqrt(lines/max), color: PLANET[i % PLANET.length], sx: 0, sy: 0,
@@ -228,7 +229,7 @@ defineInstrument({
     const k = Math.min((w / 2 - 14) / 150, (h / 2 - 22) / 95);
     const cx = w / 2;
     const cy = h / 2 + 4;
-    if (s.sun) { s.sun.sx=cx; s.sun.sy=cy; }
+    if (s.sun) { s.sun.sx=cx; s.sun.sy=cy; const d=20*ks*Math.sqrt(SUN_AREA_MULTIPLIER); s.sun.link.style.width=`${d}px`; s.sun.link.style.height=`${d}px`; }
     const pr = (x, y) => [cx + (x * ct - y * st) * k, cy + (x * st + y * ct) * k];
     const ks = clamp(k * 0.8, 0.9, 1.5);
     s.geometry={cx,cy,k,ct,st};
@@ -280,7 +281,7 @@ defineInstrument({
     g.stroke();
     g.fillStyle = '#fff6d6';
     g.beginPath();
-    g.arc(cx, cy, (s.sun ? 10 : 6) * ks, 0, TAU);
+    g.arc(cx, cy, (s.sun ? 10*Math.sqrt(SUN_AREA_MULTIPLIER) : 6) * ks, 0, TAU);
     g.fill();
 
     // planets

@@ -2,6 +2,7 @@
 // copy that ships with the site so the page always has something real to show.
 
 import { CONFIG } from './config.js';
+import { PLANET_LIMIT } from '../lib/orbital-map.mjs';
 
 const SOURCES = () => [`${CONFIG.assetBase}/data/profile.json`, new URL('../data/profile.sample.json', import.meta.url).href];
 
@@ -43,7 +44,7 @@ export function loadOrbitalWork(timeout = 2500, artworkVersion) {
   const file=artworkVersion ? `click-maps/${artworkVersion}.json` : 'orbit-data.json';
   const workUrl = `https://raw.githubusercontent.com/${CONFIG.login}/${CONFIG.login}/main/docs/profile-planets/${file}`;
   return getJson(workUrl, timeout, (d) =>
-    !!d && Array.isArray(d.planets) && d.planets.length <= 8 && d.planets.every(n=>typeof n==='string')
+    !!d && Array.isArray(d.planets) && d.planets.length <= PLANET_LIMIT && d.planets.every(n=>typeof n==='string')
     && d.linesByRepo && typeof d.linesByRepo==='object'
     && (!d.sun || (typeof d.sun.name==='string' && Number.isSafeInteger(d.sun.lines) && d.sun.lines>0)));
 }
