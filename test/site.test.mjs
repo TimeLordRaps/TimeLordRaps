@@ -265,3 +265,12 @@ test('the profile opens the orrery and planet links belong to the profile owner'
     assert.equal(repoHref(invalid), null);
   }
 });
+
+test('each concentric orbital band picks its own repo, with gaps outside the ring set', async () => {
+  const { orbitLayerForRadius }=await import('../site/js/instruments.js');
+  assert.equal(orbitLayerForRadius(8,[28,41.1,54.2]),-1);
+  assert.equal(orbitLayerForRadius(28,[28,41.1,54.2]),0);
+  assert.equal(orbitLayerForRadius(44,[28,41.1,54.2]),1);
+  assert.equal(orbitLayerForRadius(57,[28,41.1,54.2]),2);
+  assert.equal(orbitLayerForRadius(123,[28,41.1,54.2]),-1);
+});

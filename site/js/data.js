@@ -10,14 +10,14 @@ function valid(d) {
 }
 
 /** Resolves to the parsed document, or null on any failure; never rejects. */
-async function getJson(url, ms) {
+async function getJson(url, ms, validate = valid) {
   const ctl = new AbortController();
   const timer = setTimeout(() => ctl.abort(), ms);
   try {
     const res = await fetch(url, { cache: 'no-cache', signal: ctl.signal });
     if (!res.ok) return null;
     const data = await res.json();
-    return valid(data) ? data : null;
+    return validate(data) ? data : null;
   } catch {
     return null;
   } finally {
@@ -30,9 +30,14 @@ export async function loadProfile() {
   // the bundled copy is requested at the same time, so a slow or blocked network only ever costs
   // the short wait for the live snapshot
   const bundled = getJson(bundledUrl, 6000);
-  const live = await getJson(liveUrl, 2500);
-  if (live) return { data: live, source: 'live' };
+  const workUrl = `https://raw.githubusercontent.com/${CONFIG.login}/${CONFIG.login}/main/docs/profile-planets/orbit-data.json`;
+  const [live, orbitalWork] = await Promise.all([getJson(liveUrl, 2500),getJson(workUrl, 2500, (d)=>
+    !!d && Array.isArray(d.planets) && d.planets.length <= 8 && d.planets.every(n=>typeof n==='string')
+    && d.linesByRepo && typeof d.linesByRepo==='object'
+    && (!d.sun || (typeof d.sun.name==='string' && Number.isSafeInteger(d.sun.lines) && d.sun.lines>0))
+  )]);
+  if (live) return { data: { ...live, orbitalWork }, source: 'live' };
   const data = await bundled;
-  if (data) return { data, source: 'bundled' };
+  if (data) return { data: { ...data, orbitalWork }, source: 'bundled' };
   throw new Error('no profile data available');
 }

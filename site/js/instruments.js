@@ -26,7 +26,7 @@ const MONO = 'ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monos
 const INK = '#dbe7ff';
 const DIM = '#8da0c4';
 const FAINT = '#51648c';
-const PLANET = ['#ffc857', '#46e0ff', '#4ff0b4', '#a287ff', '#ff5f9e', '#ff9f45', '#8fb8ff'];
+const PLANET = ['#ffc857', '#46e0ff', '#4ff0b4', '#a287ff', '#ff5f9e', '#ff9f45', '#8fb8ff', '#a1e371'];
 
 function txt(g, s, x, y, { size = 10, color = DIM, align = 'left', weight = 600, spacing = 0, base = 'alphabetic' } = {}) {
   g.font = `${weight} ${size}px ${MONO}`;
@@ -132,6 +132,17 @@ export function repoHref(name) {
     ? `https://github.com/${CONFIG.login}/${name}` : null;
 }
 
+export function orbitLayerForRadius(radius, radii) {
+  if (!Number.isFinite(radius) || !radii.length) return -1;
+  const first=radii[0];
+  const last=radii.at(-1);
+  const step=radii.length>1 ? radii[1]-first : 12;
+  if (radius<first-step/2 || radius>last+step/2) return -1;
+  let best=0;
+  for (let i=1;i<radii.length;i++) if (Math.abs(radius-radii[i])<Math.abs(radius-radii[best])) best=i;
+  return best;
+}
+
 defineInstrument({
   id: 'orrery',
   title: 'Repo Orrery',
@@ -139,16 +150,26 @@ defineInstrument({
   size: 'wide tall',
   label: 'Orrery: the most recently pushed repositories orbit closest to the sun; older ones sit in an outer belt.',
   init(app, { canvas }) {
-    const repos = [...app.data.repos].filter((r) => repoHref(r.name)).sort((a, b) =>
+    const repos = [...app.data.repos].filter((r) => repoHref(r.name) && r.name.toLowerCase()!==CONFIG.login.toLowerCase()).sort((a, b) =>
       (b.pushedAt ?? b.createdAt ?? '').localeCompare(a.pushedAt ?? a.createdAt ?? '') || a.name.localeCompare(b.name));
-    const planets = repos.slice(0, 7).map((r, i) => {
-      const rx = 30 + i * 13.2;
+    const work=app.data.orbitalWork;
+    const byName=new Map(repos.map(r=>[r.name,r]));
+    const ordered=work?.planets?.map(name=>byName.get(name)).filter(Boolean);
+    const featured=ordered?.length===Math.min(8,repos.length)?ordered:repos.slice(0,8);
+    const picked=new Set(featured.map(r=>r.name));
+    const count=(name)=>Number.isSafeInteger(work?.linesByRepo?.[name]) && work.linesByRepo[name]>=0 ? work.linesByRepo[name]:null;
+    const sun=work?.sun && repoHref(work.sun.name) ? {
+      r:byName.get(work.sun.name) ?? {name:work.sun.name}, lines:work.sun.lines, sx:0,sy:0,isSun:true,
+    } : null;
+    const max=Math.max(1,sun?.lines??0,...featured.map(r=>count(r.name)??0));
+    const planets = featured.map((r, i) => {
+      const rx = 28 + i * 13.1, lines=count(r.name);
       return {
-        r, rx, ry: rx * 0.58, period: 14 * (rx / 30) ** 1.45, phase: (hash32(r.name) % 1000) / 1000,
-        size: 2.8 + Math.min(3.6, Math.log10(1 + r.size) * 0.5 + r.stars * 0.9), color: PLANET[i % PLANET.length], sx: 0, sy: 0,
+        r, rank:i+1, lines, rx, ry: rx * 0.58, period: 14 * (rx / 30) ** 1.45, phase: (hash32(r.name) % 1000) / 1000,
+        size: lines==null ? 3.5 : 10*Math.sqrt(lines/max), color: PLANET[i % PLANET.length], sx: 0, sy: 0,
       };
     });
-    const belt = repos.slice(7).map((r, k) => {
+    const belt = repos.filter(r=>!picked.has(r.name)).map((r, k) => {
       const h = hash32(r.name);
       return { r, rx: 138 + (k % 3) * 5, a0: ((h % 1000) / 1000) * TAU, speed: 0.012 + (h % 7) * 0.003, color: DIM, size: 1.7, sx: 0, sy: 0 };
     });
@@ -156,28 +177,49 @@ defineInstrument({
     stage.className = 'orrery-stage';
     canvas.before(stage);
     stage.append(canvas);
-    const state = { planets, belt, hovered: null, focused: null, hover: null, tilt: (-14 * Math.PI) / 180, spin: 0 };
+    const state = { planets, belt, sun, hovered: null, focused: null, hover: null, tilt: (-14 * Math.PI) / 180, spin: 0 };
     // Later links stack above earlier ones, like the canvas: planets sit above the belt.
-    for (const body of [...belt, ...planets]) {
+    const priority = sun ? [sun] : [];
+    for (const body of [...belt, ...planets, ...priority]) {
       const link = document.createElement('a');
       link.className = 'orrery-repo-link';
       link.href = repoHref(body.r.name);
       link.target = '_blank';
       link.rel = 'noopener';
       link.setAttribute('aria-label', `Open ${body.r.name} on GitHub (new tab)`);
+      if (body.isSun) { link.classList.add('orrery-sun-link'); link.title='Sun · Most lines changed over the past 30 days'; }
+      else if (body.rank) link.title=`#${body.rank} by last update · ${body.lines?.toLocaleString('en-US') ?? 'Unavailable'} lines changed in the past 30 days · ${new Date(body.r.pushedAt ?? body.r.createdAt).toLocaleString('en-US',{timeZone:'UTC',dateStyle:'medium',timeStyle:'short'})} UTC`;
       link.addEventListener('pointerenter', () => { state.hovered = body; });
       link.addEventListener('pointerleave', () => { if (state.hovered === body) state.hovered = null; });
       link.addEventListener('focus', () => { state.focused = body; });
       link.addEventListener('blur', () => { if (state.focused === body) state.focused = null; });
       body.link = link;
     }
-    // Keyboard order favors the seven labeled planets, even though they stack above the belt.
-    stage.append(...planets.map((p) => p.link), ...belt.map((b) => b.link));
+    stage.append(...priority.map(p=>p.link), ...planets.map((p) => p.link), ...belt.map((b) => b.link));
     for (const p of planets) p.link.classList.add('orrery-planet-link');
+    const radii=planets.map(p=>p.rx);
+    const layerAt = (e) => {
+      if (!state.geometry) return null;
+      const {cx,cy,k,ct,st}=state.geometry;
+      const box=canvas.getBoundingClientRect();
+      const x=(e.clientX-box.left-cx)/k;
+      const y=(e.clientY-box.top-cy)/k;
+      const radius=Math.hypot(x*ct+y*st,(-x*st+y*ct)/0.58);
+      return planets[orbitLayerForRadius(radius,radii)] ?? null;
+    };
+    canvas.addEventListener('pointermove', (e)=>{
+      state.layer=layerAt(e);
+      canvas.style.cursor=state.layer ? 'pointer' : '';
+    });
+    canvas.addEventListener('pointerleave',()=>{state.layer=null;canvas.style.cursor='';});
+    canvas.addEventListener('click',(e)=>{
+      const body=layerAt(e);
+      if(body) window.open(body.link.href,'_blank','noopener');
+    });
     return state;
   },
   meta: (s) => `${s.planets.length} ORBITS · ${s.belt.length} IN THE BELT`,
-  foot: (s) => (s.hover ? `${s.hover.r.name.toUpperCase()} · OPEN ON GITHUB` : 'CLICK OR TAP A PLANET OR BELT STAR TO OPEN ITS GITHUB REPO'),
+  foot: (s) => (s.hover ? `${s.hover.r.name.toUpperCase()} · OPEN ON GITHUB` : 'CLICK A BODY OR AN ORBITAL RING TO OPEN ITS GITHUB REPO'),
   draw(g, w, h, s, app, dt) {
     const t = app.clock.ms() / 1000;
     s.spin += dt;
@@ -186,13 +228,15 @@ defineInstrument({
     const k = Math.min((w / 2 - 14) / 150, (h / 2 - 22) / 95);
     const cx = w / 2;
     const cy = h / 2 + 4;
+    if (s.sun) { s.sun.sx=cx; s.sun.sy=cy; }
     const pr = (x, y) => [cx + (x * ct - y * st) * k, cy + (x * st + y * ct) * k];
     const ks = clamp(k * 0.8, 0.9, 1.5);
+    s.geometry={cx,cy,k,ct,st};
 
     // rings
     g.lineWidth = 1;
     for (const p of s.planets) {
-      g.strokeStyle = p.color + '30';
+      g.strokeStyle = p.color + (p===s.layer ? 'b0' : '30');
       g.beginPath();
       g.ellipse(cx, cy, p.rx * k, p.ry * k, s.tilt, 0, TAU);
       g.stroke();
@@ -236,7 +280,7 @@ defineInstrument({
     g.stroke();
     g.fillStyle = '#fff6d6';
     g.beginPath();
-    g.arc(cx, cy, 6 * ks, 0, TAU);
+    g.arc(cx, cy, (s.sun ? 10 : 6) * ks, 0, TAU);
     g.fill();
 
     // planets
@@ -244,22 +288,22 @@ defineInstrument({
       const a = TAU * (t / p.period + p.phase);
       [p.sx, p.sy] = pr(Math.cos(a) * p.rx, Math.sin(a) * p.ry);
     }
-    s.hover = s.hovered ?? s.focused;
-    for (const body of [...s.planets, ...s.belt]) {
+    s.hover = s.hovered ?? s.layer ?? s.focused;
+    for (const body of [...s.planets, ...s.belt, ...(s.sun ? [s.sun] : [])]) {
       body.link.style.transform = `translate(${body.sx}px, ${body.sy}px) translate(-50%, -50%)`;
       body.link.style.visibility = 'visible';
     }
 
     for (const p of s.planets) {
-      const size = p.size * ks * (p === s.hover ? 1.25 : 1);
+      const size = p.size * ks;
       g.fillStyle = p.color + '2a';
       g.beginPath();
       g.arc(p.sx, p.sy, size + 4 * ks, 0, TAU);
       g.fill();
       g.fillStyle = p.color;
       g.beginPath();
-      g.arc(p.sx, p.sy, size, 0, TAU);
-      g.fill();
+      g.arc(p.sx, p.sy, size || 1.4, 0, TAU);
+      if (size) g.fill(); else { g.strokeStyle=p.color; g.stroke(); }
       if (p.r.langColor) {
         g.strokeStyle = p.r.langColor;
         g.lineWidth = 1;
@@ -288,7 +332,7 @@ defineInstrument({
         g.globalAlpha = 1;
       }
     }
-    if (s.hover && !s.planets.includes(s.hover)) {
+    if (s.hover && !s.hover.isSun && !s.planets.includes(s.hover)) {
       g.strokeStyle = '#fff';
       g.lineWidth = 1.2;
       g.beginPath();
@@ -299,7 +343,7 @@ defineInstrument({
     // callout for the hovered body
     if (s.hover) {
       const r = s.hover.r;
-      const lines = [r.name, ...wrap(r.description || 'No description yet.', 44, 2), `${ago(r.pushedAt)} · ${r.lang ?? 'n/a'}${r.stars ? ` · ★${r.stars}` : ''}`];
+      const lines = [s.hover.isSun ? `Sun: ${r.name}` : r.name, ...(s.hover.isSun ? ['Most active over the past 30 days'] : []), ...wrap(r.description || 'No description yet.', 44, 2), `${ago(r.pushedAt)} · ${r.lang ?? 'n/a'}${r.stars ? ` · ★${r.stars}` : ''}`];
       const bw = Math.min(w - 16, 300);
       const bh = 14 * lines.length + 14;
       let bx = s.hover.sx + 14;

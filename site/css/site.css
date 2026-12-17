@@ -251,3 +251,6 @@ button, .btn { font: inherit; }
 }
 .orrery-planet-link { width: 30px; height: 30px; z-index: 1; }
 .orrery-repo-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; z-index: 2; }
+
+.orrery-sun-link { width: 30px; height: 30px; z-index: 2; }
+.orrery-repo-link:focus-visible { z-index: 3; }
