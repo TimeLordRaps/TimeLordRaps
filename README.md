@@ -10,7 +10,9 @@ I turn models into mechanisms, mechanisms into evidence, and evidence into reusa
 
 <a href="https://timelordraps.github.io/TimeLordRaps/"><img src="https://raw.githubusercontent.com/TimeLordRaps/TimeLordRaps/refs/heads/chronos/chronogrid.svg" width="830" alt="Chrono-grid contribution artwork"></a>
 
-<a href="https://timelordraps.github.io/TimeLordRaps/#instruments"><img src="https://raw.githubusercontent.com/TimeLordRaps/TimeLordRaps/refs/heads/chronos/instruments.svg" width="830" alt="Chronosphere instruments"></a>
+<a href="https://timelordraps.github.io/TimeLordRaps/#inst-orrery"><img src="https://raw.githubusercontent.com/TimeLordRaps/TimeLordRaps/refs/heads/chronos/instruments.svg" width="830" alt="Open the interactive Repo Orrery"></a>
+
+[Open the interactive Repo Orrery](https://timelordraps.github.io/TimeLordRaps/#inst-orrery) · Click a planet or belt star to open its GitHub repository.
 
 </div>
 

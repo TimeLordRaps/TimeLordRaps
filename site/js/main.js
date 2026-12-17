@@ -253,6 +253,8 @@ async function boot() {
   }
 
   app.bay = new InstrumentBay($('#instGrid'), app);
+  // The profile badge targets a card that only exists after the snapshot has loaded.
+  if (location.hash === '#inst-orrery') $('#inst-orrery').scrollIntoView();
 
   // deep links: ?zone=tokyo  ?mode=activity  ?still (no motion)
   const zoneParam = app.params.get('zone');

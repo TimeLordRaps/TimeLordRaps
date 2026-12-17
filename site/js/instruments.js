@@ -127,14 +127,19 @@ export class InstrumentBay {
 }
 
 // ====================================================================== orrery
+export function repoHref(name) {
+  return typeof name === 'string' && /^[A-Za-z0-9_.-]+$/.test(name) && name !== '.' && name !== '..'
+    ? `https://github.com/${CONFIG.login}/${name}` : null;
+}
+
 defineInstrument({
   id: 'orrery',
   title: 'Repo Orrery',
   accent: '#ffc857',
   size: 'wide tall',
   label: 'Orrery: the most recently pushed repositories orbit closest to the sun; older ones sit in an outer belt.',
-  init(app) {
-    const repos = [...app.data.repos].sort((a, b) =>
+  init(app, { canvas }) {
+    const repos = [...app.data.repos].filter((r) => repoHref(r.name)).sort((a, b) =>
       (b.pushedAt ?? b.createdAt ?? '').localeCompare(a.pushedAt ?? a.createdAt ?? '') || a.name.localeCompare(b.name));
     const planets = repos.slice(0, 7).map((r, i) => {
       const rx = 30 + i * 13.2;
@@ -147,15 +152,32 @@ defineInstrument({
       const h = hash32(r.name);
       return { r, rx: 138 + (k % 3) * 5, a0: ((h % 1000) / 1000) * TAU, speed: 0.012 + (h % 7) * 0.003, color: DIM, size: 1.7, sx: 0, sy: 0 };
     });
-    return { planets, belt, mouse: null, hover: null, tilt: (-14 * Math.PI) / 180, spin: 0 };
+    const stage = document.createElement('div');
+    stage.className = 'orrery-stage';
+    canvas.before(stage);
+    stage.append(canvas);
+    const state = { planets, belt, hovered: null, focused: null, hover: null, tilt: (-14 * Math.PI) / 180, spin: 0 };
+    // Later links stack above earlier ones, like the canvas: planets sit above the belt.
+    for (const body of [...belt, ...planets]) {
+      const link = document.createElement('a');
+      link.className = 'orrery-repo-link';
+      link.href = repoHref(body.r.name);
+      link.target = '_blank';
+      link.rel = 'noopener';
+      link.setAttribute('aria-label', `Open ${body.r.name} on GitHub (new tab)`);
+      link.addEventListener('pointerenter', () => { state.hovered = body; });
+      link.addEventListener('pointerleave', () => { if (state.hovered === body) state.hovered = null; });
+      link.addEventListener('focus', () => { state.focused = body; });
+      link.addEventListener('blur', () => { if (state.focused === body) state.focused = null; });
+      body.link = link;
+    }
+    // Keyboard order favors the seven labeled planets, even though they stack above the belt.
+    stage.append(...planets.map((p) => p.link), ...belt.map((b) => b.link));
+    for (const p of planets) p.link.classList.add('orrery-planet-link');
+    return state;
   },
   meta: (s) => `${s.planets.length} ORBITS · ${s.belt.length} IN THE BELT`,
-  foot: (s) => (s.hover ? `${s.hover.r.name.toUpperCase()} · CLICK TO OPEN ON GITHUB` : 'INNER ORBIT = FRESHEST PUSH · HOVER A PLANET'),
-  pointer(type, x, y, s) {
-    if (type === 'leave') s.mouse = null;
-    else if (type === 'move') s.mouse = [x, y];
-    else if (type === 'click' && s.hover) window.open(s.hover.r.url, '_blank', 'noopener');
-  },
+  foot: (s) => (s.hover ? `${s.hover.r.name.toUpperCase()} · OPEN ON GITHUB` : 'CLICK OR TAP A PLANET OR BELT STAR TO OPEN ITS GITHUB REPO'),
   draw(g, w, h, s, app, dt) {
     const t = app.clock.ms() / 1000;
     s.spin += dt;
@@ -222,19 +244,11 @@ defineInstrument({
       const a = TAU * (t / p.period + p.phase);
       [p.sx, p.sy] = pr(Math.cos(a) * p.rx, Math.sin(a) * p.ry);
     }
-    let best = null;
-    let bd = 15;
-    if (s.mouse) {
-      for (const o of [...s.planets, ...s.belt]) {
-        const d = Math.hypot(o.sx - s.mouse[0], o.sy - s.mouse[1]);
-        if (d < bd) {
-          bd = d;
-          best = o;
-        }
-      }
+    s.hover = s.hovered ?? s.focused;
+    for (const body of [...s.planets, ...s.belt]) {
+      body.link.style.transform = `translate(${body.sx}px, ${body.sy}px) translate(-50%, -50%)`;
+      body.link.style.visibility = 'visible';
     }
-    s.hover = best;
-    g.canvas.style.cursor = best ? 'pointer' : 'default';
 
     for (const p of s.planets) {
       const size = p.size * ks * (p === s.hover ? 1.25 : 1);

@@ -255,3 +255,13 @@ test('the contribution graph folds into a self-solving cube, in contribution gre
   assert.match(svg, /syntax:'&lt;number&gt;'/, '<number> must be escaped inside the XML style');
   assert.match(svg, /class="kq"/, 'cube stickers are present');
 });
+
+
+test('the profile opens the orrery and planet links belong to the profile owner', async () => {
+  const { repoHref } = await import('../site/js/instruments.js');
+  assert.ok(read('README.md').includes(`${cfg.siteUrl}#inst-orrery`));
+  assert.equal(repoHref('open-embryology-sim'), `https://github.com/${cfg.login}/open-embryology-sim`);
+  for (const invalid of ['.', '..', 'other/repo', 'name?tab=abc', 'https://outside.invalid/repo', null]) {
+    assert.equal(repoHref(invalid), null);
+  }
+});
