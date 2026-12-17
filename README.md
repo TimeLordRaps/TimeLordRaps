@@ -20,20 +20,20 @@ The eight newest public projects, by creation date. Click a planet to open its r
 
 **Sun, most active over the past 30 days:** [verifier](https://github.com/TimeLordRaps/verifier) · 987,596 lines changed
 
-**Across public repos:** +1,091,620 additions / −499,191 deletions in the past 30 days.
+**Across public repos:** +1,091,867 additions / −499,202 deletions in the past 30 days.
 
 <!-- profile-sun:end -->
 
 <!-- profile-orrery:start -->
 
-[![open-embryology-sim](docs/profile-planets/planet-1.svg)](https://github.com/TimeLordRaps/open-embryology-sim "2nd most recently updated public repo · 445,780 lines changed in the past 30 days · Last updated Dec 17, 2026, 9:39 PM UTC") [![mace-materials-sim](docs/profile-planets/planet-2.svg)](https://github.com/TimeLordRaps/mace-materials-sim "6th most recently updated public repo · 5,496 lines changed in the past 30 days · Last updated Dec 15, 2026, 3:04 PM UTC") [![universal-brain-sim](docs/profile-planets/planet-3.svg)](https://github.com/TimeLordRaps/universal-brain-sim "8th most recently updated public repo · 15,759 lines changed in the past 30 days · Last updated Dec 15, 2026, 7:15 AM UTC") [![esmfold2-simulator](docs/profile-planets/planet-4.svg)](https://github.com/TimeLordRaps/esmfold2-simulator "7th most recently updated public repo · 13,806 lines changed in the past 30 days · Last updated Dec 15, 2026, 8:18 AM UTC")
+[![open-embryology-sim](docs/profile-planets/planet-1.svg)](https://github.com/TimeLordRaps/open-embryology-sim "2nd most recently updated public repo · 445,780 lines changed in the past 30 days · Last updated Dec 17, 2026, 9:47 PM UTC") [![mace-materials-sim](docs/profile-planets/planet-2.svg)](https://github.com/TimeLordRaps/mace-materials-sim "6th most recently updated public repo · 5,496 lines changed in the past 30 days · Last updated Dec 15, 2026, 3:04 PM UTC") [![universal-brain-sim](docs/profile-planets/planet-3.svg)](https://github.com/TimeLordRaps/universal-brain-sim "8th most recently updated public repo · 15,759 lines changed in the past 30 days · Last updated Dec 15, 2026, 7:15 AM UTC") [![esmfold2-simulator](docs/profile-planets/planet-4.svg)](https://github.com/TimeLordRaps/esmfold2-simulator "7th most recently updated public repo · 13,806 lines changed in the past 30 days · Last updated Dec 15, 2026, 8:18 AM UTC")
 
 [![.github](docs/profile-planets/planet-5.svg)](https://github.com/TimeLordRaps/.github "11th most recently updated public repo · 3 lines changed in the past 30 days · Last updated Dec 7, 2026, 6:43 PM UTC") [![cellgemma-plus](docs/profile-planets/planet-6.svg)](https://github.com/TimeLordRaps/cellgemma-plus "5th most recently updated public repo · 51,744 lines changed in the past 30 days · Last updated Dec 15, 2026, 3:25 PM UTC") [![hypergrammar](docs/profile-planets/planet-7.svg)](https://github.com/TimeLordRaps/hypergrammar "21st most recently updated public repo · 42,595 lines changed in the past 30 days · Last updated Dec 7, 2026, 6:41 PM UTC") [![ComfyUI-IdolCPP](docs/profile-planets/planet-8.svg)](https://github.com/TimeLordRaps/ComfyUI-IdolCPP "27th most recently updated public repo · 517 lines changed in the past 30 days · Last updated Dec 7, 2026, 6:40 PM UTC")
 
 <details>
 <summary>Planet stats</summary>
 
-- [open-embryology-sim](https://github.com/TimeLordRaps/open-embryology-sim): 2nd most recently updated public repo · 445,780 lines changed in the past 30 days · Last updated Dec 17, 2026, 9:39 PM UTC
+- [open-embryology-sim](https://github.com/TimeLordRaps/open-embryology-sim): 2nd most recently updated public repo · 445,780 lines changed in the past 30 days · Last updated Dec 17, 2026, 9:47 PM UTC
 - [mace-materials-sim](https://github.com/TimeLordRaps/mace-materials-sim): 6th most recently updated public repo · 5,496 lines changed in the past 30 days · Last updated Dec 15, 2026, 3:04 PM UTC
 - [universal-brain-sim](https://github.com/TimeLordRaps/universal-brain-sim): 8th most recently updated public repo · 15,759 lines changed in the past 30 days · Last updated Dec 15, 2026, 7:15 AM UTC
 - [esmfold2-simulator](https://github.com/TimeLordRaps/esmfold2-simulator): 7th most recently updated public repo · 13,806 lines changed in the past 30 days · Last updated Dec 15, 2026, 8:18 AM UTC
