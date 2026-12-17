@@ -38,8 +38,8 @@ export async function loadProfile() {
   throw new Error('no profile data available');
 }
 
-export function loadOrbitalWork(timeout = 2500) {
-  const workUrl = `https://raw.githubusercontent.com/${CONFIG.login}/${CONFIG.login}/main/docs/profile-planets/orbit-data.json`;
+export function loadOrbitalWork(timeout = 2500, artworkVersion) {
+  const workUrl = `https://raw.githubusercontent.com/${CONFIG.login}/${CONFIG.login}/main/docs/profile-planets/orbit-data.json${artworkVersion ? `?v=${encodeURIComponent(artworkVersion)}` : ''}`;
   return getJson(workUrl, timeout, (d) =>
     !!d && Array.isArray(d.planets) && d.planets.length <= 8 && d.planets.every(n=>typeof n==='string')
     && d.linesByRepo && typeof d.linesByRepo==='object'
