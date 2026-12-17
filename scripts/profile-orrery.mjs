@@ -10,30 +10,38 @@ const DIR = 'docs/profile-planets';
 const COLORS = ['#ffc857', '#46e0ff', '#4ff0b4', '#a287ff', '#ff5f9e', '#ff9f45', '#8fb8ff', '#a1e371'];
 const cleanName = (s) => typeof s === 'string' && /^[A-Za-z0-9_.-]+$/.test(s) && s !== '.' && s !== '..';
 
-export function featuredPlanets(data, owner) {
+const lastUpdate = (r) => r.pushedAt ?? r.createdAt ?? '';
+
+function rankedPublicRepos(data, owner) {
   if (!cleanName(owner) || !Array.isArray(data.repos)) throw new Error('Invalid profile snapshot');
-  // Creation date, not push date: a busy old repo should not bury a new one.
   const choices = data.repos.filter((r) => cleanName(r?.name) && !r.private
     && r.name.toLowerCase() !== owner.toLowerCase()
     && r.url === `https://github.com/${owner}/${r.name}`);
   if (!choices.length) throw new Error('No public owner repositories to display');
-  return choices.sort((a,b) => (b.createdAt ?? '').localeCompare(a.createdAt ?? '')
-    || a.name.localeCompare(b.name)).slice(0, COLORS.length);
+  return choices.sort((a,b) => lastUpdate(b).localeCompare(lastUpdate(a)) || a.name.localeCompare(b.name));
 }
 
-function planetSvg(name, index) {
+export function featuredPlanets(data, owner) {
+  return rankedPublicRepos(data, owner).slice(0, COLORS.length);
+}
+
+function planetSvg(name, index, lines, maxLines) {
   const color = COLORS[index];
   const long = name.length > 22;
   const label = long ? name.slice(0,21) + '…' : name;
   const tilt = [-24, -12, 16, -25, 8, 23, -16, 28][index];
+  // Comparing areas rather than diameters keeps the visual ratio faithful.
+  const radius = maxLines > 0 && Number.isSafeInteger(lines) && lines > 0
+    ? +(18 * Math.sqrt(lines / maxLines)).toFixed(4) : 0;
+  const disk = radius > 0 ? `<circle r="${radius}" fill="${color}"/>
+    <circle cx="${-0.27*radius}" cy="${-0.29*radius}" r="${0.42*radius}" fill="#fff" fill-opacity=".32"/>` : '';
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 156 86" width="156" height="86" role="img">
   <title>${name}</title>
   <rect x=".5" y=".5" width="155" height="85" rx="11" fill="#0b1323" stroke="${color}" stroke-opacity=".55"/>
   <g transform="translate(78 34) rotate(${tilt})">
     <ellipse rx="35" ry="10" fill="none" stroke="${color}" stroke-opacity=".42"/>
-    <circle r="16" fill="${color}" fill-opacity=".16"/>
-    <circle r="12" fill="${color}"/>
-    <circle cx="-3.5" cy="-3.5" r="5.5" fill="#fff" fill-opacity=".32"/>
+    <circle r="2.5" fill="none" stroke="${color}" stroke-opacity=".65"/>
+    ${disk}
     <path d="M-35 0 A35 10 0 0 0 35 0" stroke="${color}" stroke-opacity=".77" fill="none"/>
   </g>
   <circle cx="119" cy="22" r="1.4" fill="${color}"/><circle cx="33" cy="47" r="1.2" fill="#dbe7ff" fill-opacity=".7"/>
@@ -61,18 +69,15 @@ export function renderProfileOrrery(readme, data, owner, linesByRepo) {
   }
   const planets = featuredPlanets(data, owner);
   const files = new Map();
-  const lastUpdate = (r) => r.pushedAt ?? r.createdAt ?? '';
-  const ranks = new Map([...data.repos].filter(r => cleanName(r?.name) && !r.private
-    && r.url === `https://github.com/${owner}/${r.name}`)
-    .sort((a,b) => lastUpdate(b).localeCompare(lastUpdate(a)) || a.name.localeCompare(b.name))
-    .map((r,i) => [r.name,i+1]));
+  const metric = (name) => linesByRepo && Object.hasOwn(linesByRepo,name) ? linesByRepo[name] : null;
+  const maxLines = Math.max(0,...planets.map(({name})=>metric(name) ?? 0));
   const notes = [];
   const links = planets.map((repo, i) => {
     const {name,url} = repo;
-    const note = describePlanet(repo, ranks.get(name), linesByRepo && Object.hasOwn(linesByRepo,name) ? linesByRepo[name] : null);
+    const note = describePlanet(repo, i+1, metric(name));
     notes.push(`- [${name}](${url}): ${note}`);
     const file = `${DIR}/planet-${i + 1}.svg`;
-    files.set(file, planetSvg(name, i));
+    files.set(file, planetSvg(name, i, metric(name), maxLines));
     return `[![${name}](${file})](${url} "${note}")`;
   });
   const lines = [links.slice(0,4).join(' '), links.slice(4).join(' ')].filter(Boolean);
