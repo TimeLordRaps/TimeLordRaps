@@ -43,9 +43,14 @@ test('overall line count deduplicates commits shared across owned repositories',
   assert.deepEqual(result.linesByRepo,{a:13,b:10});
 });
 
-test('the visible animated artwork follows the Sun rather than opening Chronosphere', () => {
-  const template='<!-- profile-animation:link -->\n<a title="Open the Sun repo" href="https://github.com/TimeLordRaps/old"><img src="instruments.svg"></a>\n<!-- profile-sun:start -->\n<!-- profile-sun:end -->';
-  const next=renderSun(template,{name:'verifier',lines:1200},'TimeLordRaps');
-  assert.match(next.readme,/title="Open the Sun repo" href="https:\/\/github.com\/TimeLordRaps\/verifier"/);
-  assert.doesNotMatch(next.readme,/TimeLordRaps\/old/);
+test('the animated Sun has its own link and does not replace any planet destination', () => {
+  const template='<!-- profile-orrery:start -->\n<!-- profile-orrery:end -->\n<!-- profile-sun:start -->\n<!-- profile-sun:end -->';
+  const repos=Array.from({length:8},(_,i)=>({name:`body-${i}`,url:`https://github.com/TimeLordRaps/body-${i}`,createdAt:'2026-12-17'}));
+  const planets=renderProfileOrrery(template,{repos},'TimeLordRaps');
+  const sun=renderSun(planets.readme,{name:'body-0',lines:1200},'TimeLordRaps');
+  assert.match(sun.readme,/\[!\[Sun: body-0\]\(docs\/profile-planets\/sun.svg\)\]\(https:\/\/github.com\/TimeLordRaps\/body-0 /);
+  assert.equal((sun.readme.match(/\[!\[body-\d\]\(/g)??[]).length,8);
+  assert.match(planets.files.get('docs/profile-planets/planet-1.svg'),/<animateMotion/);
+  assert.match(sun.svg,/<animate /);
+  assert.match(sun.svg,/prefers-reduced-motion/);
 });

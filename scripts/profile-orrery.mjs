@@ -7,6 +7,9 @@ import { measurePublicLineWork } from './public-line-work.mjs';
 const FIRST = '<!-- profile-orrery:start -->';
 const LAST = '<!-- profile-orrery:end -->';
 const DIR = 'docs/profile-planets';
+const SUN_SLOT = '<!-- profile-sun:tile -->';
+const SUN_LINK = /\[!\[Sun: [^\]]+\]\(docs\/profile-planets\/sun\.svg\)\]\([^\n)]+\)/;
+const MOTION = '<style>.still{display:none}@media(prefers-reduced-motion:reduce){.moving{display:none}.still{display:inline}}</style>';
 const COLORS = ['#ffc857', '#46e0ff', '#4ff0b4', '#a287ff', '#ff5f9e', '#ff9f45', '#8fb8ff', '#a1e371'];
 const cleanName = (s) => typeof s === 'string' && /^[A-Za-z0-9_.-]+$/.test(s) && s !== '.' && s !== '..';
 
@@ -33,19 +36,24 @@ function planetSvg(name, index, lines, maxLines) {
   // Comparing areas rather than diameters keeps the visual ratio faithful.
   const radius = maxLines > 0 && Number.isSafeInteger(lines) && lines > 0
     ? +(18 * Math.sqrt(lines / maxLines)).toFixed(4) : 0;
-  const disk = radius > 0 ? `<circle r="${radius}" fill="${color}"/>
+  const disk = radius > 0 ? `<circle r="${radius}" fill="${color}" class="line-disc"/>
     <circle cx="${-0.27*radius}" cy="${-0.29*radius}" r="${0.42*radius}" fill="#fff" fill-opacity=".32"/>` : '';
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 156 86" width="156" height="86" role="img">
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 156 86" width="116" height="64" role="img">
   <title>${name}</title>
+  ${MOTION}
   <rect x=".5" y=".5" width="155" height="85" rx="11" fill="#0b1323" stroke="${color}" stroke-opacity=".55"/>
   <g transform="translate(78 34) rotate(${tilt})">
-    <ellipse rx="35" ry="10" fill="none" stroke="${color}" stroke-opacity=".42"/>
-    <circle r="2.5" fill="none" stroke="${color}" stroke-opacity=".65"/>
-    ${disk}
-    <path d="M-35 0 A35 10 0 0 0 35 0" stroke="${color}" stroke-opacity=".77" fill="none"/>
+    <ellipse rx="30" ry="8" fill="none" stroke="${color}" stroke-opacity=".55"/>
+    <circle r="2" fill="${color}" opacity=".55"/>
+    <g class="moving">
+      <circle r="2.5" fill="none" stroke="${color}" stroke-opacity=".65"/>
+      ${disk}
+      <animateMotion path="M30 0A30 8 0 1 1-30 0A30 8 0 1 1 30 0Z" dur="${7+index*1.3}s" begin="-${index*0.43}s" repeatCount="indefinite" additive="replace"/>
+    </g>
+    <g class="still" transform="translate(30 0)"><circle r="2.5" fill="none" stroke="${color}"/>${disk}</g>
   </g>
   <circle cx="119" cy="22" r="1.4" fill="${color}"/><circle cx="33" cy="47" r="1.2" fill="#dbe7ff" fill-opacity=".7"/>
-  <text x="78" y="70" text-anchor="middle" font-family="monospace" font-size="10.5" font-weight="bold" fill="#e8f0ff">${label}</text>
+  <text x="78" y="70" text-anchor="middle" font-family="monospace" font-size="11.6" font-weight="bold" fill="#e8f0ff">${label}</text>
 </svg>\n`;
 }
 
@@ -80,7 +88,9 @@ export function renderProfileOrrery(readme, data, owner, linesByRepo) {
     files.set(file, planetSvg(name, i, metric(name), maxLines));
     return `[![${name}](${file})](${url} "${note}")`;
   });
-  const lines = [links.slice(0,4).join(' '), links.slice(4).join(' ')].filter(Boolean);
+  const sunTile = readme.match(SUN_LINK)?.[0] ?? SUN_SLOT;
+  const lines = [links.slice(0,3), [links[3], sunTile, links[4]], links.slice(5,8)]
+    .map(row => row.filter(Boolean).join(' ')).filter(Boolean);
   lines.push('<details>\n<summary>Planet stats</summary>\n\n' + notes.join('\n') + '\n\n</details>');
   const result = readme.slice(0, start + FIRST.length) + '\n\n' + lines.join('\n\n') + '\n\n' + readme.slice(end);
   return { readme: result, files };
@@ -89,11 +99,11 @@ export function renderProfileOrrery(readme, data, owner, linesByRepo) {
 // A separate slot: a repo may be both the Sun and one of the newest planets.
 export function renderSun(readme, result, owner, total) {
   if (result && (!cleanName(result.name) || !cleanName(owner))) throw new Error('Invalid Sun repository');
-  const animationHref = result ? `https://github.com/${owner}/${result.name}`
-    : `https://${owner.toLowerCase()}.github.io/${owner}/#inst-orrery`;
-  // GitHub renders the artwork as one image, so its single native link targets the Sun.
-  readme = readme.replace(/(<!-- profile-animation:link -->\n<a title="Open the Sun repo" href=")[^"]*("><img )/,
-    (_, start, end) => start + animationHref + end);
+  const slot = readme.match(SUN_LINK)?.[0] ?? SUN_SLOT;
+  const tile = result
+    ? `[![Sun: ${result.name}](${DIR}/sun.svg)](https://github.com/${owner}/${result.name} "Most active public repo over the past 30 days")`
+    : SUN_SLOT;
+  readme = readme.replace(slot, tile);
   const first = '<!-- profile-sun:start -->';
   const last = '<!-- profile-sun:end -->';
   const start = readme.indexOf(first);
@@ -107,17 +117,18 @@ export function renderSun(readme, result, owner, total) {
   const {name,lines} = result;
   if (!cleanName(name) || !cleanName(owner) || !Number.isSafeInteger(lines) || lines < 1) throw new Error('Invalid public line-work result');
   const href = `https://github.com/${owner}/${name}`;
-  const label = name.length > 33 ? name.slice(0,32)+'…' : name;
-  const readmeText = `[![Sun: ${name}](${DIR}/sun.svg)](${href} "Most active public repo over the past 30 days")\n\n**Sun, most active over the past 30 days:** [${name}](${href}) · ${counted.format(lines)} lines changed`;
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 310 74" width="310" height="74" role="img">
+  const label = name.length > 21 ? name.slice(0,20)+'…' : name;
+  const readmeText = `**Sun, most active over the past 30 days:** [${name}](${href}) · ${counted.format(lines)} lines changed`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 156 86" width="116" height="64" role="img">
   <title>Sun: ${name}</title>
-  <rect x=".5" y=".5" width="309" height="73" rx="12" fill="#0b1323" stroke="#ffc857" stroke-opacity=".72"/>
-  <circle cx="40" cy="37" r="25" fill="#ffb84c" fill-opacity=".12"/>
-  <circle cx="40" cy="37" r="14" fill="#ffc857"/>
-  <circle cx="37" cy="33" r="8" fill="#fff5d3" opacity=".72"/>
-  <path d="M40 17v-6m0 52v-6M20 37h-6m52 0h-6M26 23l-4-4m36 36-4-4M54 23l4-4M22 55l4-4" stroke="#ffc857" stroke-linecap="round" stroke-width="1.8"/>
-  <text x="79" y="30" font-family="monospace" font-size="10" fill="#ffc857">SUN · MOST LINES CHANGED</text>
-  <text x="79" y="51" font-family="monospace" font-size="11" font-weight="bold" fill="#e8f0ff">${label}</text>
+  ${MOTION}
+  <rect x=".5" y=".5" width="155" height="85" rx="11" fill="#211827" stroke="#ffc857" stroke-opacity=".88"/>
+  <circle class="moving" cx="78" cy="34" r="22" fill="#ffb84c" fill-opacity=".24"><animate attributeName="r" values="20;27;20" dur="4s" repeatCount="indefinite"/></circle>
+  <circle class="still" cx="78" cy="34" r="24" fill="#ffb84c" fill-opacity=".24"/>
+  <circle cx="78" cy="34" r="14" fill="#ffc857"/>
+  <circle cx="75" cy="30" r="8" fill="#fff5d3" opacity=".72"/>
+  <path d="M78 15V9m0 50v-6M59 34h-6m50 0h-6M65 21l-5-5m36 36-5-5M91 21l5-5M60 52l5-5" stroke="#ffc857" stroke-linecap="round" stroke-width="1.5"/>
+  <text x="78" y="70" text-anchor="middle" font-family="monospace" font-size="11.6" font-weight="bold" fill="#fff1ce">${label}</text>
 </svg>\n`;
   return { readme: readme.slice(0, start+first.length) + '\n\n' + readmeText + '\n\n' + totalText + readme.slice(end), svg };
 }

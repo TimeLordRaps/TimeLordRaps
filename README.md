@@ -12,28 +12,13 @@ I turn models into mechanisms, mechanisms into evidence, and evidence into reusa
 
 ### 🪐 Repo Orrery
 
-<!-- profile-animation:link -->
-<a title="Open the Sun repo" href="https://github.com/TimeLordRaps/verifier"><img src="https://raw.githubusercontent.com/TimeLordRaps/TimeLordRaps/refs/heads/chronos/instruments.svg" width="830" alt="Animated Repo Orrery and Chronosphere instruments"></a>
-
-Click the animated orrery to open the Sun’s repository.
-
-The eight most recently updated public projects, ranked by latest push. Click a planet to open its repo. Refreshed daily.
-
-<!-- profile-sun:start -->
-
-[![Sun: verifier](docs/profile-planets/sun.svg)](https://github.com/TimeLordRaps/verifier "Most active public repo over the past 30 days")
-
-**Sun, most active over the past 30 days:** [verifier](https://github.com/TimeLordRaps/verifier) · 987,596 lines changed
-
-**Across public repos:** +1,091,972 additions / −499,278 deletions in the past 30 days.
-
-<!-- profile-sun:end -->
-
 <!-- profile-orrery:start -->
 
-[![open-embryology-sim](docs/profile-planets/planet-1.svg)](https://github.com/TimeLordRaps/open-embryology-sim "1st most recently updated public repo · 445,780 lines changed in the past 30 days · Last updated Dec 17, 2026, 9:47 PM UTC") [![hyperethics](docs/profile-planets/planet-2.svg)](https://github.com/TimeLordRaps/hyperethics "2nd most recently updated public repo · 3,090 lines changed in the past 30 days · Last updated Dec 17, 2026, 7:07 PM UTC") [![verifier](docs/profile-planets/planet-3.svg)](https://github.com/TimeLordRaps/verifier "3rd most recently updated public repo · 987,596 lines changed in the past 30 days · Last updated Dec 17, 2026, 4:28 AM UTC") [![cellgemma-plus](docs/profile-planets/planet-4.svg)](https://github.com/TimeLordRaps/cellgemma-plus "4th most recently updated public repo · 51,744 lines changed in the past 30 days · Last updated Dec 15, 2026, 3:25 PM UTC")
+[![open-embryology-sim](docs/profile-planets/planet-1.svg)](https://github.com/TimeLordRaps/open-embryology-sim "1st most recently updated public repo · 445,780 lines changed in the past 30 days · Last updated Dec 17, 2026, 9:47 PM UTC") [![hyperethics](docs/profile-planets/planet-2.svg)](https://github.com/TimeLordRaps/hyperethics "2nd most recently updated public repo · 3,090 lines changed in the past 30 days · Last updated Dec 17, 2026, 7:07 PM UTC") [![verifier](docs/profile-planets/planet-3.svg)](https://github.com/TimeLordRaps/verifier "3rd most recently updated public repo · 987,596 lines changed in the past 30 days · Last updated Dec 17, 2026, 4:28 AM UTC")
 
-[![mace-materials-sim](docs/profile-planets/planet-5.svg)](https://github.com/TimeLordRaps/mace-materials-sim "5th most recently updated public repo · 5,496 lines changed in the past 30 days · Last updated Dec 15, 2026, 3:04 PM UTC") [![esmfold2-simulator](docs/profile-planets/planet-6.svg)](https://github.com/TimeLordRaps/esmfold2-simulator "6th most recently updated public repo · 13,806 lines changed in the past 30 days · Last updated Dec 15, 2026, 8:18 AM UTC") [![universal-brain-sim](docs/profile-planets/planet-7.svg)](https://github.com/TimeLordRaps/universal-brain-sim "7th most recently updated public repo · 15,759 lines changed in the past 30 days · Last updated Dec 15, 2026, 7:15 AM UTC") [![lean4-explainer](docs/profile-planets/planet-8.svg)](https://github.com/TimeLordRaps/lean4-explainer "8th most recently updated public repo · 98 lines changed in the past 30 days · Last updated Dec 14, 2026, 4:37 AM UTC")
+[![cellgemma-plus](docs/profile-planets/planet-4.svg)](https://github.com/TimeLordRaps/cellgemma-plus "4th most recently updated public repo · 51,744 lines changed in the past 30 days · Last updated Dec 15, 2026, 3:25 PM UTC") [![Sun: verifier](docs/profile-planets/sun.svg)](https://github.com/TimeLordRaps/verifier "Most active public repo over the past 30 days") [![mace-materials-sim](docs/profile-planets/planet-5.svg)](https://github.com/TimeLordRaps/mace-materials-sim "5th most recently updated public repo · 5,496 lines changed in the past 30 days · Last updated Dec 15, 2026, 3:04 PM UTC")
+
+[![esmfold2-simulator](docs/profile-planets/planet-6.svg)](https://github.com/TimeLordRaps/esmfold2-simulator "6th most recently updated public repo · 13,806 lines changed in the past 30 days · Last updated Dec 15, 2026, 8:18 AM UTC") [![universal-brain-sim](docs/profile-planets/planet-7.svg)](https://github.com/TimeLordRaps/universal-brain-sim "7th most recently updated public repo · 15,759 lines changed in the past 30 days · Last updated Dec 15, 2026, 7:15 AM UTC") [![lean4-explainer](docs/profile-planets/planet-8.svg)](https://github.com/TimeLordRaps/lean4-explainer "8th most recently updated public repo · 98 lines changed in the past 30 days · Last updated Dec 14, 2026, 4:37 AM UTC")
 
 <details>
 <summary>Planet stats</summary>
@@ -51,7 +36,29 @@ The eight most recently updated public projects, ranked by latest push. Click a 
 
 <!-- profile-orrery:end -->
 
-[All public repositories](https://github.com/TimeLordRaps?tab=repositories) · [Animated orrery](https://timelordraps.github.io/TimeLordRaps/#inst-orrery)
+<details>
+<summary>Sun, 30-day totals and how it works</summary>
+
+<!-- profile-sun:start -->
+
+**Sun, most active over the past 30 days:** [verifier](https://github.com/TimeLordRaps/verifier) · 987,596 lines changed
+
+**Across public repos:** +1,091,972 additions / −499,278 deletions in the past 30 days.
+
+<!-- profile-sun:end -->
+
+The eight planets are your latest pushes to public projects. A disk’s area represents its share of the scale set by the largest 30-day line count among the eight. The Sun can also be a planet. The counts and rankings refresh daily.
+
+</details>
+
+<details>
+<summary>Full orbital view and clocks</summary>
+
+<a href="https://timelordraps.github.io/TimeLordRaps/#inst-orrery"><img src="https://raw.githubusercontent.com/TimeLordRaps/TimeLordRaps/refs/heads/chronos/instruments.svg" width="830" alt="Animated Repo Orrery and Chronosphere instruments"></a>
+
+[Interactive orbital view](https://timelordraps.github.io/TimeLordRaps/#inst-orrery) · [All public repositories](https://github.com/TimeLordRaps?tab=repositories)
+
+</details>
 
 </div>
 

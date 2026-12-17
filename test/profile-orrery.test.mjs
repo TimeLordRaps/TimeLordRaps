@@ -38,6 +38,6 @@ test('planet disk area tracks the ratio of 30-day lines changed without resizing
   const none=files.get('docs/profile-planets/planet-3.svg');
   assert.match(large,/circle r="18" fill="#ffc857"/);
   assert.match(small,/circle r="9" fill="#46e0ff"/);
-  assert.doesNotMatch(none,/circle r="[0-9.]+" fill="#4ff0b4"/);
+  assert.doesNotMatch(none,/class="line-disc"/);
   for (const tile of [large,small,none]) assert.match(tile,/viewBox="0 0 156 86"/);
 });
