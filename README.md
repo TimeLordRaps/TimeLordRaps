@@ -14,14 +14,10 @@ I turn models into mechanisms, mechanisms into evidence, and evidence into reusa
 
 <!-- profile-orrery:start -->
 
-[![open-embryology-sim](docs/profile-planets/planet-1.svg?v=0756a101edcd)](https://github.com/TimeLordRaps/open-embryology-sim "1st most recently updated public repo · 445,780 lines changed in the past 30 days · Last updated Dec 17, 2026, 9:47 PM UTC") [![hyperethics](docs/profile-planets/planet-2.svg?v=a77ff00c4292)](https://github.com/TimeLordRaps/hyperethics "2nd most recently updated public repo · 3,090 lines changed in the past 30 days · Last updated Dec 17, 2026, 7:07 PM UTC") [![verifier](docs/profile-planets/planet-3.svg?v=e2683932f8ae)](https://github.com/TimeLordRaps/verifier "3rd most recently updated public repo · 987,596 lines changed in the past 30 days · Last updated Dec 17, 2026, 4:28 AM UTC")
-
-[![cellgemma-plus](docs/profile-planets/planet-4.svg?v=ad9570b13832)](https://github.com/TimeLordRaps/cellgemma-plus "4th most recently updated public repo · 51,744 lines changed in the past 30 days · Last updated Dec 15, 2026, 3:25 PM UTC") [![Sun: verifier](docs/profile-planets/sun.svg?v=8572471b9239)](https://github.com/TimeLordRaps/verifier "Most active public repo over the past 30 days") [![mace-materials-sim](docs/profile-planets/planet-5.svg?v=79712852c6c5)](https://github.com/TimeLordRaps/mace-materials-sim "5th most recently updated public repo · 5,496 lines changed in the past 30 days · Last updated Dec 15, 2026, 3:04 PM UTC")
-
-[![esmfold2-simulator](docs/profile-planets/planet-6.svg?v=851bceb69a83)](https://github.com/TimeLordRaps/esmfold2-simulator "6th most recently updated public repo · 13,806 lines changed in the past 30 days · Last updated Dec 15, 2026, 8:18 AM UTC") [![universal-brain-sim](docs/profile-planets/planet-7.svg?v=6c8455c41cca)](https://github.com/TimeLordRaps/universal-brain-sim "7th most recently updated public repo · 15,759 lines changed in the past 30 days · Last updated Dec 15, 2026, 7:15 AM UTC") [![lean4-explainer](docs/profile-planets/planet-8.svg?v=8ad53564f14c)](https://github.com/TimeLordRaps/lean4-explainer "8th most recently updated public repo · 98 lines changed in the past 30 days · Last updated Dec 14, 2026, 4:37 AM UTC")
+[![Full-width animated Repo Orrery](docs/profile-planets/orrery.svg?v=88eafa7d3522)](https://timelordraps.github.io/TimeLordRaps/#inst-orrery "Open interactive orbital view")
 
 <details>
-<summary>Planet stats</summary>
+<summary>Planet links and updates</summary>
 
 - [open-embryology-sim](https://github.com/TimeLordRaps/open-embryology-sim): 1st most recently updated public repo · 445,780 lines changed in the past 30 days · Last updated Dec 17, 2026, 9:47 PM UTC
 - [hyperethics](https://github.com/TimeLordRaps/hyperethics): 2nd most recently updated public repo · 3,090 lines changed in the past 30 days · Last updated Dec 17, 2026, 7:07 PM UTC
@@ -47,18 +43,11 @@ I turn models into mechanisms, mechanisms into evidence, and evidence into reusa
 
 <!-- profile-sun:end -->
 
-The eight planets are your latest pushes to public projects. A disk’s area represents its share of the scale set by the largest 30-day line count among the eight. The Sun can also be a planet. The counts and rankings refresh daily.
+The eight planets are your latest pushes to public projects. The Sun and planet disks share one scale: area represents lines changed in the past 30 days. The Sun can also be a planet. The counts and rankings refresh daily. The image opens the interactive version, where each body links to its own repository.
 
 </details>
 
-<details>
-<summary>Full orbital view and clocks</summary>
 
-<a href="https://timelordraps.github.io/TimeLordRaps/#inst-orrery"><img src="https://raw.githubusercontent.com/TimeLordRaps/TimeLordRaps/refs/heads/chronos/instruments.svg" width="830" alt="Animated Repo Orrery and Chronosphere instruments"></a>
-
-[Interactive orbital view](https://timelordraps.github.io/TimeLordRaps/#inst-orrery) · [All public repositories](https://github.com/TimeLordRaps?tab=repositories)
-
-</details>
 
 </div>
 

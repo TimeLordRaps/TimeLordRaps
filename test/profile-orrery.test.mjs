@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { orbitDisk } from '../scripts/scenes/profile-sky.mjs';
 import { featuredPlanets, renderProfileOrrery } from '../scripts/profile-orrery.mjs';
 
 const owner = 'TimeLordRaps';
@@ -15,13 +16,13 @@ test('automatically rotates in newly discovered public projects without linking 
     {...repo('wrong-owner',23),url:'https://github.com/other/wrong-owner'}]};
   assert.deepEqual(featuredPlanets(data,owner).slice(0,2).map(r=>r.name),['older-0',newRepo.name]);
   const out=renderProfileOrrery(before,data,owner);
-  assert.equal(out.files.size,8);
+  assert.equal(out.files.size,1);
   assert.ok(out.readme.startsWith('before\n') && out.readme.endsWith('\nafter\n'));
-  assert.match(out.readme,/\[!\[new-sim\]\(docs\/profile-planets\/planet-2.svg\?v=[a-f0-9]+\)\]\(https:\/\/github.com\/TimeLordRaps\/new-sim "/);
+  assert.match(out.readme,/\[new-sim\]\(https:\/\/github.com\/TimeLordRaps\/new-sim\)/);
   assert.match(out.readme,/2nd most recently updated public repo/);
   assert.doesNotMatch(out.readme,/private-test|wrong-owner|older-1/);
   assert.equal(renderProfileOrrery(out.readme,data,owner).readme,out.readme);
-  assert.match(out.files.get('docs/profile-planets/planet-2.svg'),/<title>new-sim<\/title>/);
+  assert.match(out.files.get('docs/profile-planets/orrery.svg'),/<title>new-sim<\/title>/);
 });
 
 test('does not overwrite a malformed managed block or publish an empty snapshot', () => {
@@ -30,19 +31,17 @@ test('does not overwrite a malformed managed block or publish an empty snapshot'
 });
 
 
-test('planet disk area tracks the ratio of 30-day lines changed without resizing the tile', () => {
-  const a=repo('large',18),b=repo('small',17),c=repo('zero',16);
-  const { files }=renderProfileOrrery(before,{repos:[a,b,c]},owner,{large:100,small:25,zero:0});
-  const large=files.get('docs/profile-planets/planet-1.svg');
-  const small=files.get('docs/profile-planets/planet-2.svg');
-  const none=files.get('docs/profile-planets/planet-3.svg');
-  assert.match(large,/circle r="18" fill="#ffc857"/);
-  assert.match(small,/circle r="9" fill="#46e0ff"/);
-  assert.doesNotMatch(none,/class="line-disc"/);
-  for (const tile of [large,small,none]) assert.match(tile,/viewBox="0 0 156 86"/);
-});
-
-test('Sun and planets share the same area scale even when the Sun is not a planet', () => {
-  const {files}=renderProfileOrrery(before,{repos:[repo('small',17)]},owner,{small:25},100);
-  assert.match(files.get('docs/profile-planets/planet-1.svg'),/<circle r="9" fill="#ffc857" class="line-disc"/);
+test('the full-width artwork has eight real orbits and shares a proportional scale with the Sun', () => {
+  const repos=Array.from({length:9},(_,i)=>repo(`repo-${i}`,10+i));
+  const winner={name:'repo-8',lines:100};
+  const {files,readme}=renderProfileOrrery(before,{repos},owner,{'repo-8':100,'repo-7':25},winner);
+  const svg=files.get('docs/profile-planets/orrery.svg');
+  assert.match(svg,/viewBox="0 0 830 350"/);
+  assert.equal((svg.match(/<animateMotion/g)??[]).length,8);
+  assert.match(svg,/<title>Sun: repo-8<\/title>/);
+  assert.match(svg,/prefers-reduced-motion/);
+  assert.equal(orbitDisk(25,100),orbitDisk(100,100)/2);
+  assert.equal(orbitDisk(0,100),0);
+  assert.equal((readme.match(/!\[/g)??[]).length,1);
+  assert.match(readme,/<summary>Planet links and updates<\/summary>/);
 });
