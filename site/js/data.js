@@ -39,7 +39,9 @@ export async function loadProfile() {
 }
 
 export function loadOrbitalWork(timeout = 2500, artworkVersion) {
-  const workUrl = `https://raw.githubusercontent.com/${CONFIG.login}/${CONFIG.login}/main/docs/profile-planets/orbit-data.json${artworkVersion ? `?v=${encodeURIComponent(artworkVersion)}` : ''}`;
+  if(artworkVersion && !/^[0-9a-f]{12}$/.test(artworkVersion)) return Promise.resolve(null);
+  const file=artworkVersion ? `click-maps/${artworkVersion}.json` : 'orbit-data.json';
+  const workUrl = `https://raw.githubusercontent.com/${CONFIG.login}/${CONFIG.login}/main/docs/profile-planets/${file}`;
   return getJson(workUrl, timeout, (d) =>
     !!d && Array.isArray(d.planets) && d.planets.length <= 8 && d.planets.every(n=>typeof n==='string')
     && d.linesByRepo && typeof d.linesByRepo==='object'

@@ -95,7 +95,10 @@ if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.ar
     const {winner}=work;
     const planets=featuredPlanets(data,cfg.login);
     const stats=Object.fromEntries(planets.filter(r=>Object.hasOwn(work.linesByRepo,r.name)).map(r=>[r.name,work.linesByRepo[r.name]]));
-    await fs.writeFile(`${DIR}/orbit-data.json`,JSON.stringify({artworkVersion:result.artworkVersion,sun:winner,planets:planets.map(r=>r.name),linesByRepo:stats})+'\n');
+    const manifest=JSON.stringify({artworkVersion:result.artworkVersion,sun:winner,planets:planets.map(r=>r.name),linesByRepo:stats})+'\n';
+    await fs.mkdir(`${DIR}/click-maps`,{recursive:true});
+    await fs.writeFile(`${DIR}/click-maps/${result.artworkVersion}.json`,manifest);
+    await fs.writeFile(`${DIR}/orbit-data.json`,manifest);
     const sun = renderSun(result.readme, winner, cfg.login, work.total);
     result.readme = sun.readme;
     console.log(winner ? `Public 30-day line-work Sun: ${winner.name} (${winner.lines} lines)` : 'No qualifying public line-work in this window');
