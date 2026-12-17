@@ -25,7 +25,7 @@ test('a winning repository can appear both as the Sun and as a planet', () => {
   assert.match(sun.readme,/Sun: verifier/);
   assert.match(sun.readme,/1,200 lines changed/);
   assert.match(sun.readme,/9,876 additions \/ −1,234 deletions in the past 30 days/);
-  assert.match(sun.readme,/\[!\[verifier\]\(docs\/profile-planets\/planet-1.svg\)/);
+  assert.match(sun.readme,/\[!\[verifier\]\(docs\/profile-planets\/planet-1.svg\?v=[a-f0-9]+\)/);
   assert.match(sun.svg,/<title>Sun: verifier<\/title>/);
   assert.equal(renderSun(sun.readme,null,'TimeLordRaps').readme,planets.readme.replace('profile-sun:start -->\n','profile-sun:start -->\n\n'));
 });
@@ -48,7 +48,7 @@ test('the animated Sun has its own link and does not replace any planet destinat
   const repos=Array.from({length:8},(_,i)=>({name:`body-${i}`,url:`https://github.com/TimeLordRaps/body-${i}`,createdAt:'2026-12-17'}));
   const planets=renderProfileOrrery(template,{repos},'TimeLordRaps');
   const sun=renderSun(planets.readme,{name:'body-0',lines:1200},'TimeLordRaps');
-  assert.match(sun.readme,/\[!\[Sun: body-0\]\(docs\/profile-planets\/sun.svg\)\]\(https:\/\/github.com\/TimeLordRaps\/body-0 /);
+  assert.match(sun.readme,/\[!\[Sun: body-0\]\(docs\/profile-planets\/sun.svg\?v=[a-f0-9]+\)\]\(https:\/\/github.com\/TimeLordRaps\/body-0 /);
   assert.equal((sun.readme.match(/\[!\[body-\d\]\(/g)??[]).length,8);
   assert.match(planets.files.get('docs/profile-planets/planet-1.svg'),/<animateMotion/);
   assert.match(sun.svg,/<animate /);

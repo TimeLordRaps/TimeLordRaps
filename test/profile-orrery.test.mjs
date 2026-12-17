@@ -17,7 +17,7 @@ test('automatically rotates in newly discovered public projects without linking 
   const out=renderProfileOrrery(before,data,owner);
   assert.equal(out.files.size,8);
   assert.ok(out.readme.startsWith('before\n') && out.readme.endsWith('\nafter\n'));
-  assert.match(out.readme,/\[!\[new-sim\]\(docs\/profile-planets\/planet-2.svg\)\]\(https:\/\/github.com\/TimeLordRaps\/new-sim "/);
+  assert.match(out.readme,/\[!\[new-sim\]\(docs\/profile-planets\/planet-2.svg\?v=[a-f0-9]+\)\]\(https:\/\/github.com\/TimeLordRaps\/new-sim "/);
   assert.match(out.readme,/2nd most recently updated public repo/);
   assert.doesNotMatch(out.readme,/private-test|wrong-owner|older-1/);
   assert.equal(renderProfileOrrery(out.readme,data,owner).readme,out.readme);
@@ -40,4 +40,9 @@ test('planet disk area tracks the ratio of 30-day lines changed without resizing
   assert.match(small,/circle r="9" fill="#46e0ff"/);
   assert.doesNotMatch(none,/class="line-disc"/);
   for (const tile of [large,small,none]) assert.match(tile,/viewBox="0 0 156 86"/);
+});
+
+test('Sun and planets share the same area scale even when the Sun is not a planet', () => {
+  const {files}=renderProfileOrrery(before,{repos:[repo('small',17)]},owner,{small:25},100);
+  assert.match(files.get('docs/profile-planets/planet-1.svg'),/<circle r="9" fill="#ffc857" class="line-disc"/);
 });
