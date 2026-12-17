@@ -12,13 +12,13 @@ I turn models into mechanisms, mechanisms into evidence, and evidence into reusa
 
 ### 🪐 Repo Orrery
 
-Click a planet to open its repository here on GitHub.
+The eight newest public projects, by creation date. Click a planet to open its repo. Refreshed daily.
 
 <!-- profile-orrery:start -->
 
-[![open-embryology-sim](docs/profile-planets/planet-1.svg)](https://github.com/TimeLordRaps/open-embryology-sim) [![hyperethics](docs/profile-planets/planet-2.svg)](https://github.com/TimeLordRaps/hyperethics) [![verifier](docs/profile-planets/planet-3.svg)](https://github.com/TimeLordRaps/verifier) [![cellgemma-plus](docs/profile-planets/planet-4.svg)](https://github.com/TimeLordRaps/cellgemma-plus)
+[![open-embryology-sim](docs/profile-planets/planet-1.svg)](https://github.com/TimeLordRaps/open-embryology-sim) [![mace-materials-sim](docs/profile-planets/planet-2.svg)](https://github.com/TimeLordRaps/mace-materials-sim) [![universal-brain-sim](docs/profile-planets/planet-3.svg)](https://github.com/TimeLordRaps/universal-brain-sim) [![esmfold2-simulator](docs/profile-planets/planet-4.svg)](https://github.com/TimeLordRaps/esmfold2-simulator)
 
-[![mace-materials-sim](docs/profile-planets/planet-5.svg)](https://github.com/TimeLordRaps/mace-materials-sim) [![esmfold2-simulator](docs/profile-planets/planet-6.svg)](https://github.com/TimeLordRaps/esmfold2-simulator) [![universal-brain-sim](docs/profile-planets/planet-7.svg)](https://github.com/TimeLordRaps/universal-brain-sim)
+[![.github](docs/profile-planets/planet-5.svg)](https://github.com/TimeLordRaps/.github) [![cellgemma-plus](docs/profile-planets/planet-6.svg)](https://github.com/TimeLordRaps/cellgemma-plus) [![hypergrammar](docs/profile-planets/planet-7.svg)](https://github.com/TimeLordRaps/hypergrammar) [![ComfyUI-IdolCPP](docs/profile-planets/planet-8.svg)](https://github.com/TimeLordRaps/ComfyUI-IdolCPP)
 
 <!-- profile-orrery:end -->
 

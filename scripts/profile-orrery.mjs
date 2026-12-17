@@ -5,16 +5,17 @@ import { pathToFileURL } from 'node:url';
 const FIRST = '<!-- profile-orrery:start -->';
 const LAST = '<!-- profile-orrery:end -->';
 const DIR = 'docs/profile-planets';
-const COLORS = ['#ffc857', '#46e0ff', '#4ff0b4', '#a287ff', '#ff5f9e', '#ff9f45', '#8fb8ff'];
+const COLORS = ['#ffc857', '#46e0ff', '#4ff0b4', '#a287ff', '#ff5f9e', '#ff9f45', '#8fb8ff', '#a1e371'];
 const cleanName = (s) => typeof s === 'string' && /^[A-Za-z0-9_.-]+$/.test(s) && s !== '.' && s !== '..';
 
 export function featuredPlanets(data, owner) {
   if (!cleanName(owner) || !Array.isArray(data.repos)) throw new Error('Invalid profile snapshot');
+  // Creation date, not push date: a busy old repo should not bury a new one.
   const choices = data.repos.filter((r) => cleanName(r?.name) && !r.private
     && r.name.toLowerCase() !== owner.toLowerCase()
     && r.url === `https://github.com/${owner}/${r.name}`);
   if (!choices.length) throw new Error('No public owner repositories to display');
-  return choices.sort((a,b) => (b.pushedAt ?? b.createdAt ?? '').localeCompare(a.pushedAt ?? a.createdAt ?? '')
+  return choices.sort((a,b) => (b.createdAt ?? '').localeCompare(a.createdAt ?? '')
     || a.name.localeCompare(b.name)).slice(0, COLORS.length);
 }
 
@@ -22,7 +23,7 @@ function planetSvg(name, index) {
   const color = COLORS[index];
   const long = name.length > 22;
   const label = long ? name.slice(0,21) + '…' : name;
-  const tilt = [-24, -12, 16, -25, 8, 23, -16][index];
+  const tilt = [-24, -12, 16, -25, 8, 23, -16, 28][index];
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 156 86" width="156" height="86" role="img">
   <title>${name}</title>
   <rect x=".5" y=".5" width="155" height="85" rx="11" fill="#0b1323" stroke="${color}" stroke-opacity=".55"/>
