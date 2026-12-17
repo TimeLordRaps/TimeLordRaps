@@ -19,7 +19,7 @@ I turn models into mechanisms, mechanisms into evidence, and evidence into reusa
 <details>
 <summary>Planet links and updates</summary>
 
-- [open-embryology-sim](https://github.com/TimeLordRaps/open-embryology-sim): 1st most recently updated public repo · 445,780 lines changed in the past 30 days · Last updated Dec 17, 2026, 9:47 PM UTC
+- [open-embryology-sim](https://github.com/TimeLordRaps/open-embryology-sim): 1st most recently updated public repo · 445,780 lines changed in the past 30 days · Last updated Dec 17, 2026, 10:04 PM UTC
 - [hyperethics](https://github.com/TimeLordRaps/hyperethics): 2nd most recently updated public repo · 3,090 lines changed in the past 30 days · Last updated Dec 17, 2026, 7:07 PM UTC
 - [verifier](https://github.com/TimeLordRaps/verifier): 3rd most recently updated public repo · 987,596 lines changed in the past 30 days · Last updated Dec 17, 2026, 4:28 AM UTC
 - [cellgemma-plus](https://github.com/TimeLordRaps/cellgemma-plus): 4th most recently updated public repo · 51,744 lines changed in the past 30 days · Last updated Dec 15, 2026, 3:25 PM UTC
@@ -39,7 +39,7 @@ I turn models into mechanisms, mechanisms into evidence, and evidence into reusa
 
 **Sun, most active over the past 30 days:** [verifier](https://github.com/TimeLordRaps/verifier) · 987,596 lines changed
 
-**Across public repos:** +1,092,468 additions / −499,736 deletions in the past 30 days.
+**Across public repos:** +1,092,479 additions / −499,741 deletions in the past 30 days.
 
 <!-- profile-sun:end -->
 
