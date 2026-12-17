@@ -40,6 +40,10 @@ Zero-SGD, specification-first, fail-closed trace-gated simulator extraction from
 | [**ESMFold2 Simulator**](https://github.com/TimeLordRaps/esmfold2-simulator) | Pairwise residue energy landscape extracted from Biohub `ESMFold2`; validated on ubiquitin & 30 post-cutoff folds. |
 | [**Universal Brain Sim**](https://github.com/TimeLordRaps/universal-brain-sim) | 407-region human connectome & Hopf neural-mass simulator extracted from Meta FAIR `facebook/universal-brain-*` ([HF](https://huggingface.co/TimeLordRaps/universal-brain-sim) · [Live Demo](https://timelordraps.github.io/universal-brain-sim/)). |
 
+## ⚗ Open-X-Sims
+
+[**Open Embryology Sim**](https://github.com/TimeLordRaps/open-embryology-sim) · An open-source research simulator for studying human development across scales.
+
 ## ✦ The research constellation
 
 | Formal systems | Creative systems |
