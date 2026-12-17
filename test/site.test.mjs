@@ -135,7 +135,7 @@ test('every image the README embeds is built, hosted on the chronos branch, and 
   assert.ok(imgs.length >= 6, 'banner, contribution artwork and four pills expected');
   for (const tagText of imgs) {
     const src = tagText.match(/\bsrc="([^"]+)"/)?.[1];
-    if (src?.startsWith('docs/profile-planets/orrery.svg?v=')) {
+    if (src?.startsWith('docs/profile-planets/orrery.svg?v=') || /^docs\/profile-planets\/art\/[a-f0-9]{12}\.svg$/.test(src ?? '')) {
       assert.match(tagText,/ismap="ismap"/);
       assert.match(tagText,/alt="Full-width animated Repo Orrery"/);
       assert.ok(fs.existsSync(path.join(root,src.split('?')[0])));

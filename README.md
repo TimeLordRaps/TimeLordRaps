@@ -14,7 +14,7 @@ I turn models into mechanisms, mechanisms into evidence, and evidence into reusa
 
 <!-- profile-orrery:start -->
 
-<a href="https://timelordraps.github.io/TimeLordRaps/orrery-hit.html#88eafa7d3522" title="Click the Sun or an orbit to open its repo"><img alt="Full-width animated Repo Orrery" src="docs/profile-planets/orrery.svg?v=88eafa7d3522" width="830" ismap="ismap"></a>
+<a href="https://timelordraps.github.io/TimeLordRaps/orrery-hit.html#f52da61a093e" title="Click the Sun or an orbit to open its repo"><img alt="Full-width animated Repo Orrery" src="docs/profile-planets/art/f52da61a093e.svg" width="830" ismap="ismap"></a>
 
 <details>
 <summary>Planet links and updates</summary>
@@ -27,6 +27,14 @@ I turn models into mechanisms, mechanisms into evidence, and evidence into reusa
 - [esmfold2-simulator](https://github.com/TimeLordRaps/esmfold2-simulator): 6th most recently updated public repo · 13,806 lines changed in the past 30 days · Last updated Dec 15, 2026, 8:18 AM UTC
 - [universal-brain-sim](https://github.com/TimeLordRaps/universal-brain-sim): 7th most recently updated public repo · 15,759 lines changed in the past 30 days · Last updated Dec 15, 2026, 7:15 AM UTC
 - [lean4-explainer](https://github.com/TimeLordRaps/lean4-explainer): 8th most recently updated public repo · 98 lines changed in the past 30 days · Last updated Dec 14, 2026, 4:37 AM UTC
+- [race-to-walk-again](https://github.com/TimeLordRaps/race-to-walk-again): 9th most recently updated public repo · 147 lines changed in the past 30 days · Last updated Dec 13, 2026, 5:53 PM UTC
+- [.github](https://github.com/TimeLordRaps/.github): 10th most recently updated public repo · 3 lines changed in the past 30 days · Last updated Dec 7, 2026, 6:43 PM UTC
+- [idol.cpp](https://github.com/TimeLordRaps/idol.cpp): 11th most recently updated public repo · 3 lines changed in the past 30 days · Last updated Dec 7, 2026, 6:42 PM UTC
+- [hypertime](https://github.com/TimeLordRaps/hypertime): 12th most recently updated public repo · 53 lines changed in the past 30 days · Last updated Dec 7, 2026, 6:42 PM UTC
+- [hypersubjectivity](https://github.com/TimeLordRaps/hypersubjectivity): 13th most recently updated public repo · 3 lines changed in the past 30 days · Last updated Dec 7, 2026, 6:42 PM UTC
+- [hyperspace](https://github.com/TimeLordRaps/hyperspace): 14th most recently updated public repo · 33 lines changed in the past 30 days · Last updated Dec 7, 2026, 6:42 PM UTC
+- [hyperreality](https://github.com/TimeLordRaps/hyperreality): 15th most recently updated public repo · 115 lines changed in the past 30 days · Last updated Dec 7, 2026, 6:42 PM UTC
+- [hyperprobability](https://github.com/TimeLordRaps/hyperprobability): 16th most recently updated public repo · 6,718 lines changed in the past 30 days · Last updated Dec 7, 2026, 6:42 PM UTC
 
 </details>
 
@@ -43,7 +51,7 @@ I turn models into mechanisms, mechanisms into evidence, and evidence into reusa
 
 <!-- profile-sun:end -->
 
-The eight planets are your latest pushes to public projects. The Sun and planet disks share one scale: area represents lines changed in the past 30 days. The Sun can also be a planet. The counts and rankings refresh daily. Click the Sun or an orbital ring to open its repository. If the click doesn’t resolve to a single ring, the [interactive view](https://timelordraps.github.io/TimeLordRaps/#inst-orrery) opens.
+Up to 16 public repos with lines changed in the past 30 days orbit the Sun, ranked by their latest push. Planet disk area represents lines changed. The Sun is four times the area of its corresponding planet and can also appear in orbit. The counts and rankings refresh daily. Click the Sun or an orbital ring to open its repository. If the click doesn’t resolve to a single ring, the [interactive view](https://timelordraps.github.io/TimeLordRaps/#inst-orrery) opens.
 
 </details>
 

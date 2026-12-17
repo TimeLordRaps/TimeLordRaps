@@ -5,6 +5,7 @@ import { pathToFileURL } from 'node:url';
 import { findToken } from './fetch-data.mjs';
 import { measurePublicLineWork } from './public-line-work.mjs';
 import { renderProfileSky } from './scenes/profile-sky.mjs';
+import { PLANET_LIMIT, ORRERY_LAYOUT } from '../site/lib/orbital-map.mjs';
 
 const FIRST = '<!-- profile-orrery:start -->';
 const LAST = '<!-- profile-orrery:end -->';
@@ -23,8 +24,9 @@ function rankedPublicRepos(data, owner) {
   return choices.sort((a,b) => lastUpdate(b).localeCompare(lastUpdate(a)) || a.name.localeCompare(b.name));
 }
 
-export function featuredPlanets(data, owner) {
-  return rankedPublicRepos(data, owner).slice(0, 8);
+export function featuredPlanets(data, owner, linesByRepo) {
+  const ranked=rankedPublicRepos(data,owner);
+  return (linesByRepo ? ranked.filter(r=>Object.hasOwn(linesByRepo,r.name) && Number.isSafeInteger(linesByRepo[r.name]) && linesByRepo[r.name]>0) : ranked).slice(0,PLANET_LIMIT);
 }
 
 const counted = new Intl.NumberFormat('en-US');
@@ -45,11 +47,11 @@ export function renderProfileOrrery(readme, data, owner, linesByRepo, winner) {
   if (start < 0 || end < start || readme.lastIndexOf(FIRST) !== start || readme.lastIndexOf(LAST) !== end) {
     throw new Error('Expected one ordered profile orrery marker pair');
   }
-  const planets = featuredPlanets(data, owner);
+  const planets = featuredPlanets(data, owner, linesByRepo);
   const file=`${DIR}/orrery.svg`;
   const sky=renderProfileSky({planets,winner,linesByRepo});
   const artworkVersion=versionOf(sky);
-  const image=`<a href="https://${owner.toLowerCase()}.github.io/${owner}/orrery-hit.html#${artworkVersion}" title="Click the Sun or an orbit to open its repo"><img alt="Full-width animated Repo Orrery" src="${file}?v=${artworkVersion}" width="830" ismap="ismap"></a>`;
+  const image=`<a href="https://${owner.toLowerCase()}.github.io/${owner}/orrery-hit.html#${artworkVersion}" title="Click the Sun or an orbit to open its repo"><img alt="Full-width animated Repo Orrery" src="${DIR}/art/${artworkVersion}.svg" width="830" ismap="ismap"></a>`;
   const notes = planets.map((repo,i) => `- [${repo.name}](${repo.url}): ${describePlanet(repo,i+1,linesByRepo && Object.hasOwn(linesByRepo,repo.name) ? linesByRepo[repo.name] : null)}`);
   const stats='<details>\n<summary>Planet links and updates</summary>\n\n'+notes.join('\n')+'\n\n</details>';
   return { readme: readme.slice(0,start+FIRST.length)+'\n\n'+image+'\n\n'+stats+'\n\n'+readme.slice(end),files:new Map([[file,sky]]),artworkVersion };
@@ -91,11 +93,13 @@ if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.ar
   const result = renderProfileOrrery(readme, data, cfg.login, work?.linesByRepo, work?.winner);
   await fs.mkdir(DIR, { recursive: true });
   for (const [file, svg] of result.files) await fs.writeFile(file, svg);
+  await fs.mkdir(`${DIR}/art`,{recursive:true});
+  await fs.writeFile(`${DIR}/art/${result.artworkVersion}.svg`,result.files.get(`${DIR}/orrery.svg`));
   if (work) {
     const {winner}=work;
-    const planets=featuredPlanets(data,cfg.login);
+    const planets=featuredPlanets(data,cfg.login,work.linesByRepo);
     const stats=Object.fromEntries(planets.filter(r=>Object.hasOwn(work.linesByRepo,r.name)).map(r=>[r.name,work.linesByRepo[r.name]]));
-    const manifest=JSON.stringify({artworkVersion:result.artworkVersion,sun:winner,planets:planets.map(r=>r.name),linesByRepo:stats})+'\n';
+    const manifest=JSON.stringify({artworkVersion:result.artworkVersion,geometryVersion:ORRERY_LAYOUT,sun:winner,planets:planets.map(r=>r.name),linesByRepo:stats})+'\n';
     await fs.mkdir(`${DIR}/click-maps`,{recursive:true});
     await fs.writeFile(`${DIR}/click-maps/${result.artworkVersion}.json`,manifest);
     await fs.writeFile(`${DIR}/orbit-data.json`,manifest);

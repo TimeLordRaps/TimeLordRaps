@@ -20,7 +20,7 @@ test('automatically rotates in newly discovered public projects without linking 
   assert.ok(out.readme.startsWith('before\n') && out.readme.endsWith('\nafter\n'));
   assert.match(out.readme,/\[new-sim\]\(https:\/\/github.com\/TimeLordRaps\/new-sim\)/);
   assert.match(out.readme,/2nd most recently updated public repo/);
-  assert.doesNotMatch(out.readme,/private-test|wrong-owner|older-1/);
+  assert.doesNotMatch(out.readme,/private-test|wrong-owner/);
   assert.equal(renderProfileOrrery(out.readme,data,owner).readme,out.readme);
   assert.match(out.files.get('docs/profile-planets/orrery.svg'),/<title>new-sim<\/title>/);
 });
@@ -31,15 +31,18 @@ test('does not overwrite a malformed managed block or publish an empty snapshot'
 });
 
 
-test('the full-width artwork has eight real orbits and shares a proportional scale with the Sun', () => {
-  const repos=Array.from({length:9},(_,i)=>repo(`repo-${i}`,10+i));
-  const winner={name:'repo-8',lines:100};
-  const {files,readme}=renderProfileOrrery(before,{repos},owner,{'repo-8':100,'repo-7':25},winner);
+test('the artwork limits active orbits to sixteen and scales the Sun by area', () => {
+  const repos=Array.from({length:20},(_,i)=>repo(`repo-${i}`,10+i));
+  const winner={name:'repo-19',lines:100};
+  const lines=Object.fromEntries(repos.map((r,i)=>[r.name,i===18?0:i===19?100:25]));
+  const {files,readme}=renderProfileOrrery(before,{repos},owner,lines,winner);
   const svg=files.get('docs/profile-planets/orrery.svg');
   assert.match(svg,/viewBox="0 0 830 350"/);
-  assert.equal((svg.match(/<animateMotion/g)??[]).length,8);
-  assert.match(svg,/<title>Sun: repo-8<\/title>/);
+  assert.equal((svg.match(/<animateMotion/g)??[]).length,16);
+  assert.match(svg,/<title>Sun: repo-19<\/title>/);
   assert.match(svg,/prefers-reduced-motion/);
+  assert.match(svg,/<circle r="46" fill="url\(#sunBody\)" class="line-disc"/);
+  assert.doesNotMatch(readme,/repo-18|repo-0\]/);
   assert.equal(orbitDisk(25,100),orbitDisk(100,100)/2);
   assert.equal(orbitDisk(0,100),0);
   assert.equal((readme.match(/<img /g)??[]).length,1);
