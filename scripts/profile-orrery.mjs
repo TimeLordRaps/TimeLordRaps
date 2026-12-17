@@ -1,6 +1,8 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { findToken } from './fetch-data.mjs';
+import { measurePublicLineWork } from './public-line-work.mjs';
 
 const FIRST = '<!-- profile-orrery:start -->';
 const LAST = '<!-- profile-orrery:end -->';
@@ -39,7 +41,19 @@ function planetSvg(name, index) {
 </svg>\n`;
 }
 
-export function renderProfileOrrery(readme, data, owner) {
+const counted = new Intl.NumberFormat('en-US');
+const utcDate = new Intl.DateTimeFormat('en-US', {
+  timeZone: 'UTC', year: 'numeric', month: 'short', day: 'numeric',
+  hour: 'numeric', minute: '2-digit', timeZoneName: 'short',
+});
+const ordinal = (n) => `${n}${[11,12,13].includes(n%100) ? 'th' : ({1:'st',2:'nd',3:'rd'}[n%10] ?? 'th')}`;
+export function describePlanet(repo, rank, lines) {
+  const stamp = Date.parse(repo.pushedAt ?? repo.createdAt ?? '');
+  const lineText = Number.isSafeInteger(lines) ? `${counted.format(lines)} lines changed in the past 30 days` : '30-day line count unavailable';
+  return `${ordinal(rank)} most recently updated public repo · ${lineText} · Last updated ${Number.isFinite(stamp) ? utcDate.format(stamp) : 'unknown'}`;
+}
+
+export function renderProfileOrrery(readme, data, owner, linesByRepo) {
   const start = readme.indexOf(FIRST);
   const end = readme.indexOf(LAST);
   if (start < 0 || end < start || readme.lastIndexOf(FIRST) !== start || readme.lastIndexOf(LAST) !== end) {
@@ -47,23 +61,78 @@ export function renderProfileOrrery(readme, data, owner) {
   }
   const planets = featuredPlanets(data, owner);
   const files = new Map();
-  const links = planets.map(({name, url}, i) => {
+  const lastUpdate = (r) => r.pushedAt ?? r.createdAt ?? '';
+  const ranks = new Map([...data.repos].filter(r => cleanName(r?.name) && !r.private
+    && r.url === `https://github.com/${owner}/${r.name}`)
+    .sort((a,b) => lastUpdate(b).localeCompare(lastUpdate(a)) || a.name.localeCompare(b.name))
+    .map((r,i) => [r.name,i+1]));
+  const notes = [];
+  const links = planets.map((repo, i) => {
+    const {name,url} = repo;
+    const note = describePlanet(repo, ranks.get(name), linesByRepo && Object.hasOwn(linesByRepo,name) ? linesByRepo[name] : null);
+    notes.push(`- [${name}](${url}): ${note}`);
     const file = `${DIR}/planet-${i + 1}.svg`;
     files.set(file, planetSvg(name, i));
-    return `[![${name}](${file})](${url})`;
+    return `[![${name}](${file})](${url} "${note}")`;
   });
   const lines = [links.slice(0,4).join(' '), links.slice(4).join(' ')].filter(Boolean);
+  lines.push('<details>\n<summary>Planet stats</summary>\n\n' + notes.join('\n') + '\n\n</details>');
   const result = readme.slice(0, start + FIRST.length) + '\n\n' + lines.join('\n\n') + '\n\n' + readme.slice(end);
   return { readme: result, files };
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
-  if (process.argv.length !== 3) throw new Error('Usage: node scripts/profile-orrery.mjs <public-snapshot.json>');
-  const cfg = JSON.parse(await fs.readFile('profile.config.json', 'utf8'));
-  const data = JSON.parse(await fs.readFile(process.argv[2], 'utf8'));
-  const result = renderProfileOrrery(await fs.readFile('README.md', 'utf8'), data, cfg.login);
-  await fs.mkdir(DIR, { recursive: true });
-  for (const [file, svg] of result.files) await fs.writeFile(file, svg);
-  await fs.writeFile('README.md', result.readme);
+// A separate slot: a repo may be both the Sun and one of the newest planets.
+export function renderSun(readme, result, owner, total) {
+  const first = '<!-- profile-sun:start -->';
+  const last = '<!-- profile-sun:end -->';
+  const start = readme.indexOf(first);
+  const end = readme.indexOf(last);
+  if (start < 0 || end < start || readme.lastIndexOf(first) !== start || readme.lastIndexOf(last) !== end) {
+    throw new Error('Expected one ordered profile sun marker pair');
+  }
+  const totalText = Number.isSafeInteger(total?.additions) && Number.isSafeInteger(total?.deletions)
+    ? `**Across public repos:** +${counted.format(total.additions)} additions / −${counted.format(total.deletions)} deletions in the past 30 days.\n\n` : '';
+  if (!result) return { readme: readme.slice(0, start + first.length) + '\n\n' + totalText + readme.slice(end), svg: null };
+  const {name,lines} = result;
+  if (!cleanName(name) || !cleanName(owner) || !Number.isSafeInteger(lines) || lines < 1) throw new Error('Invalid public line-work result');
+  const href = `https://github.com/${owner}/${name}`;
+  const label = name.length > 33 ? name.slice(0,32)+'…' : name;
+  const readmeText = `[![Sun: ${name}](${DIR}/sun.svg)](${href} "Most active public repo over the past 30 days")\n\n**Sun, most active over the past 30 days:** [${name}](${href}) · ${counted.format(lines)} lines changed`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 310 74" width="310" height="74" role="img">
+  <title>Sun: ${name}</title>
+  <rect x=".5" y=".5" width="309" height="73" rx="12" fill="#0b1323" stroke="#ffc857" stroke-opacity=".72"/>
+  <circle cx="40" cy="37" r="25" fill="#ffb84c" fill-opacity=".12"/>
+  <circle cx="40" cy="37" r="14" fill="#ffc857"/>
+  <circle cx="37" cy="33" r="8" fill="#fff5d3" opacity=".72"/>
+  <path d="M40 17v-6m0 52v-6M20 37h-6m52 0h-6M26 23l-4-4m36 36-4-4M54 23l4-4M22 55l4-4" stroke="#ffc857" stroke-linecap="round" stroke-width="1.8"/>
+  <text x="79" y="30" font-family="monospace" font-size="10" fill="#ffc857">SUN · MOST LINES CHANGED</text>
+  <text x="79" y="51" font-family="monospace" font-size="11" font-weight="bold" fill="#e8f0ff">${label}</text>
+</svg>\n`;
+  return { readme: readme.slice(0, start+first.length) + '\n\n' + readmeText + '\n\n' + totalText + readme.slice(end), svg };
 }
 
+if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
+  if (process.argv.length < 3 || process.argv.length > 4 || (process.argv[3] && process.argv[3] !== '--sun')) throw new Error('Usage: node scripts/profile-orrery.mjs <public-snapshot.json> [--sun]');
+  const cfg = JSON.parse(await fs.readFile('profile.config.json', 'utf8'));
+  const data = JSON.parse(await fs.readFile(process.argv[2], 'utf8'));
+  const readme = await fs.readFile('README.md', 'utf8');
+  let work;
+  if (process.argv[3] === '--sun') {
+    try {
+      work = await measurePublicLineWork(cfg.login, data.repos, findToken());
+    } catch (e) {
+      console.warn(`Sun and planet stats refresh failed; kept the last verified Sun: ${e.message}`);
+    }
+  }
+  const result = renderProfileOrrery(readme, data, cfg.login, work?.linesByRepo);
+  await fs.mkdir(DIR, { recursive: true });
+  for (const [file, svg] of result.files) await fs.writeFile(file, svg);
+  if (work) {
+    const {winner}=work;
+    const sun = renderSun(result.readme, winner, cfg.login, work.total);
+    if (sun.svg) await fs.writeFile(`${DIR}/sun.svg`, sun.svg);
+    result.readme = sun.readme;
+    console.log(winner ? `Public 30-day line-work Sun: ${winner.name} (${winner.lines} lines)` : 'No qualifying public line-work in this window');
+  }
+  await fs.writeFile('README.md', result.readme);
+}

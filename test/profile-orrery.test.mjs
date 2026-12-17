@@ -17,7 +17,7 @@ test('automatically rotates in newly discovered public projects without linking 
   const out=renderProfileOrrery(before,data,owner);
   assert.equal(out.files.size,8);
   assert.ok(out.readme.startsWith('before\n') && out.readme.endsWith('\nafter\n'));
-  assert.match(out.readme,/\[!\[new-sim\]\(docs\/profile-planets\/planet-1.svg\)\]\(https:\/\/github.com\/TimeLordRaps\/new-sim\)/);
+  assert.match(out.readme,/\[!\[new-sim\]\(docs\/profile-planets\/planet-1.svg\)\]\(https:\/\/github.com\/TimeLordRaps\/new-sim "/);
   assert.doesNotMatch(out.readme,/private-test|wrong-owner|older-0/);
   assert.equal(renderProfileOrrery(out.readme,data,owner).readme,out.readme);
   assert.match(out.files.get('docs/profile-planets/planet-1.svg'),/<title>new-sim<\/title>/);

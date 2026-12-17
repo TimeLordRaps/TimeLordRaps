@@ -22,7 +22,7 @@ const QUERY = `query($login:String!){
   }
 }`;
 
-function findToken() {
+export function findToken() {
   const env = process.env.GITHUB_TOKEN || process.env.GH_TOKEN;
   if (env) return env;
   try {

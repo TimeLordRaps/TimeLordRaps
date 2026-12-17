@@ -69,8 +69,10 @@ jobs:
 
       - name: Refresh individual planet links on the GitHub profile
         if: github.ref == 'refs/heads/main'
+        env:
+          GITHUB_TOKEN: ${{ secrets.CHRONOS_TOKEN || secrets.GITHUB_TOKEN }}
         run: |
-          node scripts/profile-orrery.mjs dist/data/profile.json
+          node scripts/profile-orrery.mjs dist/data/profile.json --sun
           git add README.md docs/profile-planets/
           if git diff --cached --quiet; then exit 0; fi
           git -c user.name='chronos[bot]' -c user.email='chronos-bot@users.noreply.github.com' commit -m 'Refresh profile repo planets'
