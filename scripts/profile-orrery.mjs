@@ -88,6 +88,12 @@ export function renderProfileOrrery(readme, data, owner, linesByRepo) {
 
 // A separate slot: a repo may be both the Sun and one of the newest planets.
 export function renderSun(readme, result, owner, total) {
+  if (result && (!cleanName(result.name) || !cleanName(owner))) throw new Error('Invalid Sun repository');
+  const animationHref = result ? `https://github.com/${owner}/${result.name}`
+    : `https://${owner.toLowerCase()}.github.io/${owner}/#inst-orrery`;
+  // GitHub renders the artwork as one image, so its single native link targets the Sun.
+  readme = readme.replace(/(<!-- profile-animation:link -->\n<a title="Open the Sun repo" href=")[^"]*("><img )/,
+    (_, start, end) => start + animationHref + end);
   const first = '<!-- profile-sun:start -->';
   const last = '<!-- profile-sun:end -->';
   const start = readme.indexOf(first);

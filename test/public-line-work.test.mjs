@@ -42,3 +42,10 @@ test('overall line count deduplicates commits shared across owned repositories',
   assert.deepEqual(result.total,{additions:9,deletions:4});
   assert.deepEqual(result.linesByRepo,{a:13,b:10});
 });
+
+test('the visible animated artwork follows the Sun rather than opening Chronosphere', () => {
+  const template='<!-- profile-animation:link -->\n<a title="Open the Sun repo" href="https://github.com/TimeLordRaps/old"><img src="instruments.svg"></a>\n<!-- profile-sun:start -->\n<!-- profile-sun:end -->';
+  const next=renderSun(template,{name:'verifier',lines:1200},'TimeLordRaps');
+  assert.match(next.readme,/title="Open the Sun repo" href="https:\/\/github.com\/TimeLordRaps\/verifier"/);
+  assert.doesNotMatch(next.readme,/TimeLordRaps\/old/);
+});

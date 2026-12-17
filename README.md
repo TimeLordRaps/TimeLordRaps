@@ -12,7 +12,10 @@ I turn models into mechanisms, mechanisms into evidence, and evidence into reusa
 
 ### 🪐 Repo Orrery
 
-<a href="https://timelordraps.github.io/TimeLordRaps/#inst-orrery"><img src="https://raw.githubusercontent.com/TimeLordRaps/TimeLordRaps/refs/heads/chronos/instruments.svg" width="830" alt="Animated Repo Orrery and Chronosphere instruments"></a>
+<!-- profile-animation:link -->
+<a title="Open the Sun repo" href="https://github.com/TimeLordRaps/verifier"><img src="https://raw.githubusercontent.com/TimeLordRaps/TimeLordRaps/refs/heads/chronos/instruments.svg" width="830" alt="Animated Repo Orrery and Chronosphere instruments"></a>
+
+Click the animated orrery to open the Sun’s repository.
 
 The eight most recently updated public projects, ranked by latest push. Click a planet to open its repo. Refreshed daily.
 
