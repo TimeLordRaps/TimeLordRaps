@@ -113,7 +113,7 @@ test('site config mirrors profile.config.json', () => {
 test('config URLs point at this profile', () => {
   const login = cfg.login;
   assert.equal(new URL(cfg.siteUrl).hostname, `${login.toLowerCase()}.github.io`);
-  assert.equal(cfg.assetBase, `https://raw.githubusercontent.com/${login}/${login}/chronos`);
+  assert.equal(cfg.assetBase, `https://raw.githubusercontent.com/${login}/${login}/refs/heads/chronos`);
   assert.equal(cfg.links.sponsor, `https://github.com/sponsors/${login}`);
   assert.ok(cfg.links.repos.startsWith(`https://github.com/${login}`));
 });
@@ -139,7 +139,7 @@ test('every image the README embeds is built, hosted on the chronos branch, and 
     assert.ok(built.includes(src.slice(cfg.assetBase.length + 1)), `${src} is not produced by scripts/build.mjs`);
     assert.match(tagText, /\balt="[^"]+"/, `missing alt text: ${tagText.slice(0, 80)}`);
   }
-  for (const file of built) assert.ok(md.includes(`/chronos/${file}`), `${file} is built but never shown`);
+  for (const file of built) assert.ok(md.includes(`/refs/heads/chronos/${file}`), `${file} is built but never shown`);
 });
 
 test('README, site and workflows only mention hosts we expect', () => {

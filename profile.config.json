@@ -9,7 +9,7 @@
     "lon": -117.1611
   },
   "siteUrl": "https://timelordraps.github.io/TimeLordRaps/",
-  "assetBase": "https://raw.githubusercontent.com/TimeLordRaps/TimeLordRaps/chronos",
+  "assetBase": "https://raw.githubusercontent.com/TimeLordRaps/TimeLordRaps/refs/heads/chronos",
   "taglines": [
     "Independent researcher · systems architect · creative technologist",
     "I build things that shouldn’t exist yet. Then I make them rigorous.",

@@ -1,16 +1,16 @@
 <div align="center">
 
-<a href="https://timelordraps.github.io/TimeLordRaps/"><img src="https://raw.githubusercontent.com/TimeLordRaps/TimeLordRaps/chronos/banner.svg" width="830" alt="TIMELORD RAPS. Tyler Roost: independent researcher, systems architect and creative technologist. Auditable AI, formal tools, interactive media."></a>
+<a href="https://timelordraps.github.io/TimeLordRaps/"><img src="https://raw.githubusercontent.com/TimeLordRaps/TimeLordRaps/refs/heads/chronos/banner.svg" width="830" alt="TIMELORD RAPS. Tyler Roost: independent researcher, systems architect and creative technologist. Auditable AI, formal tools, interactive media."></a>
 
 **TimeLord · Founder of VSTD Labs · Computational alchemist & meta-memetic systems architect**
 
 I turn models into mechanisms, mechanisms into evidence, and evidence into reusable knowledge. The Chronosphere is my computational grimoire: a living map of research, recursion, and creative witchcraft.
 
-<a href="https://timelordraps.github.io/TimeLordRaps/"><img src="https://raw.githubusercontent.com/TimeLordRaps/TimeLordRaps/chronos/pill-enter.svg" height="36" alt="Enter the Chronosphere"></a>&nbsp; <a href="https://github.com/TimeLordRaps?tab=repositories"><img src="https://raw.githubusercontent.com/TimeLordRaps/TimeLordRaps/chronos/pill-repos.svg" height="36" alt="Repositories"></a>&nbsp; <a href="https://github.com/sponsors/TimeLordRaps"><img src="https://raw.githubusercontent.com/TimeLordRaps/TimeLordRaps/chronos/pill-sponsor.svg" height="36" alt="Sponsor"></a>&nbsp; <a href="https://soundcloud.com/timelordraps"><img src="https://raw.githubusercontent.com/TimeLordRaps/TimeLordRaps/chronos/pill-music.svg" height="36" alt="Music"></a>
+<a href="https://timelordraps.github.io/TimeLordRaps/"><img src="https://raw.githubusercontent.com/TimeLordRaps/TimeLordRaps/refs/heads/chronos/pill-enter.svg" height="36" alt="Enter the Chronosphere"></a>&nbsp; <a href="https://github.com/TimeLordRaps?tab=repositories"><img src="https://raw.githubusercontent.com/TimeLordRaps/TimeLordRaps/refs/heads/chronos/pill-repos.svg" height="36" alt="Repositories"></a>&nbsp; <a href="https://github.com/sponsors/TimeLordRaps"><img src="https://raw.githubusercontent.com/TimeLordRaps/TimeLordRaps/refs/heads/chronos/pill-sponsor.svg" height="36" alt="Sponsor"></a>&nbsp; <a href="https://soundcloud.com/timelordraps"><img src="https://raw.githubusercontent.com/TimeLordRaps/TimeLordRaps/refs/heads/chronos/pill-music.svg" height="36" alt="Music"></a>
 
-<a href="https://timelordraps.github.io/TimeLordRaps/"><img src="https://raw.githubusercontent.com/TimeLordRaps/TimeLordRaps/chronos/chronogrid.svg" width="830" alt="Chrono-grid contribution artwork"></a>
+<a href="https://timelordraps.github.io/TimeLordRaps/"><img src="https://raw.githubusercontent.com/TimeLordRaps/TimeLordRaps/refs/heads/chronos/chronogrid.svg" width="830" alt="Chrono-grid contribution artwork"></a>
 
-<a href="https://timelordraps.github.io/TimeLordRaps/#instruments"><img src="https://raw.githubusercontent.com/TimeLordRaps/TimeLordRaps/chronos/instruments.svg" width="830" alt="Chronosphere instruments"></a>
+<a href="https://timelordraps.github.io/TimeLordRaps/#instruments"><img src="https://raw.githubusercontent.com/TimeLordRaps/TimeLordRaps/refs/heads/chronos/instruments.svg" width="830" alt="Chronosphere instruments"></a>
 
 </div>
 

@@ -4,7 +4,7 @@ export const CONFIG = {
   login: 'TimeLordRaps',
   displayName: 'Tyler Roost',
   wordmark: ['TIMELORD', 'RAPS'],
-  assetBase: 'https://raw.githubusercontent.com/TimeLordRaps/TimeLordRaps/chronos',
+  assetBase: 'https://raw.githubusercontent.com/TimeLordRaps/TimeLordRaps/refs/heads/chronos',
   home: { id: 'home', label: 'SAN DIEGO', tz: 'America/Los_Angeles', lat: 32.7157, lon: -117.1611 },
   taglines: [
     'Independent researcher · systems architect · creative technologist',
