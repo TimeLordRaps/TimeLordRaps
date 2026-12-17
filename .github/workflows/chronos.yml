@@ -66,3 +66,12 @@ jobs:
           git add -A
           git commit -q -m "chronos: $(date -u +%Y-%m-%dT%H:%MZ)"
           git push --force "https://x-access-token:${PUSH_TOKEN}@github.com/${REPO}.git" chronos
+
+      - name: Refresh individual planet links on the GitHub profile
+        if: github.ref == 'refs/heads/main'
+        run: |
+          node scripts/profile-orrery.mjs dist/data/profile.json
+          git add README.md docs/profile-planets/
+          if git diff --cached --quiet; then exit 0; fi
+          git -c user.name='chronos[bot]' -c user.email='chronos-bot@users.noreply.github.com' commit -m 'Refresh profile repo planets'
+          git push origin HEAD:refs/heads/main

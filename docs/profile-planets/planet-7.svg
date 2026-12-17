@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 156 86" width="156" height="86" role="img">
+  <title>universal-brain-sim</title>
+  <rect x=".5" y=".5" width="155" height="85" rx="11" fill="#0b1323" stroke="#8fb8ff" stroke-opacity=".55"/>
+  <g transform="translate(78 34) rotate(-16)">
+    <ellipse rx="35" ry="10" fill="none" stroke="#8fb8ff" stroke-opacity=".42"/>
+    <circle r="16" fill="#8fb8ff" fill-opacity=".16"/>
+    <circle r="12" fill="#8fb8ff"/>
+    <circle cx="-3.5" cy="-3.5" r="5.5" fill="#fff" fill-opacity=".32"/>
+    <path d="M-35 0 A35 10 0 0 0 35 0" stroke="#8fb8ff" stroke-opacity=".77" fill="none"/>
+  </g>
+  <circle cx="119" cy="22" r="1.4" fill="#8fb8ff"/><circle cx="33" cy="47" r="1.2" fill="#dbe7ff" fill-opacity=".7"/>
+  <text x="78" y="70" text-anchor="middle" font-family="monospace" font-size="10.5" font-weight="bold" fill="#e8f0ff">universal-brain-sim</text>
+</svg>
