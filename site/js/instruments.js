@@ -229,9 +229,9 @@ defineInstrument({
     const k = Math.min((w / 2 - 14) / 150, (h / 2 - 22) / 95);
     const cx = w / 2;
     const cy = h / 2 + 4;
+    const ks = clamp(k * 0.8, 0.9, 1.5);
     if (s.sun) { s.sun.sx=cx; s.sun.sy=cy; const d=20*ks*Math.sqrt(SUN_AREA_MULTIPLIER); s.sun.link.style.width=`${d}px`; s.sun.link.style.height=`${d}px`; }
     const pr = (x, y) => [cx + (x * ct - y * st) * k, cy + (x * st + y * ct) * k];
-    const ks = clamp(k * 0.8, 0.9, 1.5);
     s.geometry={cx,cy,k,ct,st};
 
     // rings
