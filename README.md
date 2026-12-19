@@ -14,12 +14,12 @@ I turn models into mechanisms, mechanisms into evidence, and evidence into reusa
 
 <!-- profile-orrery:start -->
 
-<a href="https://timelordraps.github.io/TimeLordRaps/orrery-hit.html#4d0038d2b260" title="Click the Sun or an orbit to open its repo"><img alt="Full-width animated Repo Orrery" src="docs/profile-planets/art/4d0038d2b260.svg" width="830" ismap="ismap"></a>
+<a href="https://timelordraps.github.io/TimeLordRaps/orrery-hit.html#feaf3ab9042c" title="Click the Sun or an orbit to open its repo"><img alt="Full-width animated Repo Orrery" src="docs/profile-planets/art/feaf3ab9042c.svg" width="830" ismap="ismap"></a>
 
 <details>
 <summary>Planet links and updates</summary>
 
-- [open-embryology-sim](https://github.com/TimeLordRaps/open-embryology-sim): 1st most recently updated public repo · 447,505 lines changed in the past 30 days · Last updated Dec 18, 2026, 10:57 PM UTC
+- [open-embryology-sim](https://github.com/TimeLordRaps/open-embryology-sim): 1st most recently updated public repo · 523,076 lines changed in the past 30 days · Last updated Dec 19, 2026, 11:11 AM UTC
 - [ordinatics](https://github.com/TimeLordRaps/ordinatics): 2nd most recently updated public repo · 60 lines changed in the past 30 days · Last updated Dec 18, 2026, 1:23 PM UTC
 - [verifier](https://github.com/TimeLordRaps/verifier): 3rd most recently updated public repo · 987,596 lines changed in the past 30 days · Last updated Dec 18, 2026, 12:03 PM UTC
 - [hyperethics](https://github.com/TimeLordRaps/hyperethics): 4th most recently updated public repo · 3,090 lines changed in the past 30 days · Last updated Dec 18, 2026, 10:14 AM UTC
@@ -47,7 +47,7 @@ I turn models into mechanisms, mechanisms into evidence, and evidence into reusa
 
 **Sun, most active over the past 30 days:** [verifier](https://github.com/TimeLordRaps/verifier) · 987,596 lines changed
 
-**Across public repos:** +1,094,786 additions / −500,158 deletions in the past 30 days.
+**Across public repos:** +1,159,911 additions / −510,601 deletions in the past 30 days.
 
 <!-- profile-sun:end -->
 
