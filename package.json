@@ -8,6 +8,7 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "test": "node --test \"test/**/*.test.mjs\"",
+    "test:live": "node scripts/check-profile-delivery.mjs",
     "serve": "node scripts/serve.mjs 4173"
   }
 }

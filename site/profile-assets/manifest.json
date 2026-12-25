@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "artworkVersion": "85aceee64a40",
+  "assets": [
+    {
+      "name": "banner.svg",
+      "bytes": 46142,
+      "sha256": "85f29690095bf26fcaa7c0d66803665a71c45a4b99bf5a4b96be748660e79c78"
+    },
+    {
+      "name": "chronogrid.svg",
+      "bytes": 376232,
+      "sha256": "fc7d6fb304b3169796093d4ef792a8766b4762402ebe5169e923d024dbea916c"
+    },
+    {
+      "name": "pill-enter.svg",
+      "bytes": 1294,
+      "sha256": "4be77b2ca74f4aeea3422ea06966ca29d8e9d8114df54d2158f2312a0e2b0731"
+    },
+    {
+      "name": "pill-repos.svg",
+      "bytes": 1080,
+      "sha256": "5ffee0e83c92506d76c3b5a7b4a85639afbdaa29461cf8f90e3cc39aacef70e3"
+    },
+    {
+      "name": "pill-sponsor.svg",
+      "bytes": 1065,
+      "sha256": "f78c4a0cb430ecd7b862119ea6b448e99b13f23dc342acaf5b8b5e7d2ddc0822"
+    },
+    {
+      "name": "pill-music.svg",
+      "bytes": 1055,
+      "sha256": "18743aceccd79642fa29dad20774ce507988855683ef66f931a53735b2500068"
+    },
+    {
+      "name": "orrery-85aceee64a40.svg",
+      "bytes": 29207,
+      "sha256": "85aceee64a402c3182f0fe58e11eda067d038a66e986adb6c68456736e0d134f"
+    }
+  ]
+}
