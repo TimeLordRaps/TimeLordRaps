@@ -10,20 +10,23 @@ const PAGES='https://timelordraps.github.io/TimeLordRaps/profile-assets/';
 export function embeddedAssets(html) {
   const result=[];
   for (const tag of html.matchAll(/<img\b[^>]*>/gi)) {
-    const src=/\bsrc="([^"]+)"/i.exec(tag[0])?.[1]?.replaceAll('&amp;','&');
-    const alt=/\balt="([^"]+)"/i.exec(tag[0])?.[1];
-    if (!src) continue;
-    if (src.startsWith(RAW+'chronos/') || src.startsWith(PAGES) ||
-        src.startsWith(RAW+'main/docs/profile-planets/art/') || src.startsWith('/'+LOGIN+'/'+LOGIN+'/raw/main/docs/profile-planets/art/')) {
-      const url=new URL(src,PAGE);
-      const name=path.posix.basename(url.pathname);
-      result.push({name,url:url.href,alt});
+    const src=/\ssrc="([^"]+)"/i.exec(tag[0])?.[1]?.replaceAll('&amp;','&');
+    const canonical=/\sdata-canonical-src="([^"]+)"/i.exec(tag[0])?.[1]?.replaceAll('&amp;','&') ?? src;
+    const alt=/\salt="([^"]+)"/i.exec(tag[0])?.[1];
+    if (!src || !canonical) continue;
+    if (canonical.startsWith(RAW+'chronos/') || canonical.startsWith(PAGES) ||
+        canonical.startsWith(RAW+'main/docs/profile-planets/art/') || canonical.startsWith('/'+LOGIN+'/'+LOGIN+'/raw/main/docs/profile-planets/art/')) {
+      const url=new URL(src,PAGE), origin=new URL(canonical,PAGE);
+      // GitHub may rewrite remote image URLs through its same-origin Camo service.
+      if(url.href!==origin.href && url.origin!=='https://camo.githubusercontent.com') throw Error('unexpected rendered image URL');
+      const name=path.posix.basename(origin.pathname);
+      result.push({name,url:url.href,canonical:origin.href,alt});
     }
   }
   return result;
 }
 
-export async function checkDelivery({request=fetch,url=PAGE,expectedOrigin=null,rounds=2}={}) {
+export async function checkDelivery({request=fetch,url=PAGE,expectedOrigin=null,expectedManifest=null,rounds=2}={}) {
   const reports=[];
   for(let round=0;round<rounds;round++) {
     const page=await request(url,{headers:{'cache-control':'no-cache'},signal:AbortSignal.timeout(15000)});
@@ -34,14 +37,16 @@ export async function checkDelivery({request=fetch,url=PAGE,expectedOrigin=null,
     if(assets.length!==7 || counts.some(n=>n!==1) || artwork.length!==1 || assets.some(a=>!a.alt)) throw Error('incomplete or duplicate profile image inventory');
     const checked=[];
     for(const asset of assets) {
-      if(expectedOrigin && new URL(asset.url).origin!==expectedOrigin) throw Error('unexpected image origin');
+      if(expectedOrigin && new URL(asset.canonical).origin!==expectedOrigin) throw Error('unexpected image origin');
       try {
         const res=await request(asset.url,{headers:{'cache-control':'no-cache'},signal:AbortSignal.timeout(15000)});
         const type=res.headers.get('content-type')??'';
         const bytes=Buffer.from(await res.arrayBuffer());
         const body=bytes.toString('utf8').trim();
-        const ok=res.ok && /^image\/svg\+xml(?:;|$)/i.test(type) && /^<svg\b/.test(body) && /<\/svg>$/.test(body);
-        checked.push({name:asset.name,status:res.status,ok,bytes:bytes.length,sha256:createHash('sha256').update(bytes).digest('hex')});
+        const hash=createHash('sha256').update(bytes).digest('hex');
+        const expected=expectedManifest?.assets.find(a=>a.name===asset.name);
+        const ok=(!expectedManifest || !!expected && expected.sha256===hash && expected.bytes===bytes.length) && res.ok && /^image\/svg\+xml(?:;|$)/i.test(type) && /^<svg\b/.test(body) && /<\/svg>$/.test(body);
+        checked.push({name:asset.name,status:res.status,ok,bytes:bytes.length,sha256:hash});
       } catch { checked.push({name:asset.name,status:0,ok:false}); }
     }
     reports.push({round:round+1,checked});

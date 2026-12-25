@@ -128,30 +128,30 @@ test('profile keeps its research focus, provenance principles and core links', (
   assert.ok(md.includes(cfg.siteUrl), 'README does not link the live site');
 });
 
-test('every image the README embeds is built, hosted on the chronos branch, and has alt text', () => {
+test('all seven README images are exact Pages mirrors with matched Orrery version and map', () => {
   const md = read('README.md');
-  const built = Object.keys(buildAll());
-  const imgs = [...md.matchAll(/<img\b[^>]*>/g)].map((m) => m[0]);
-  assert.ok(imgs.length >= 6, 'banner, contribution artwork and four pills expected');
+  const built = Object.keys(buildAll()).filter(f=>f!=='instruments.svg');
+  const prefix=`https://${cfg.login.toLowerCase()}.github.io/${cfg.login}/profile-assets/`;
+  const imgs = [...md.matchAll(/<img\b[^>]*>/g)].map(m=>m[0]);
+  assert.equal(imgs.length,7);
+  const names=[];
   for (const tagText of imgs) {
-    const src = tagText.match(/\bsrc="([^"]+)"/)?.[1];
-    if (tagText.includes('alt="Full-width animated Repo Orrery"')) {
-      const prefix = `https://raw.githubusercontent.com/${cfg.login}/${cfg.login}/refs/heads/main/`;
-      assert.ok(src?.startsWith(prefix), 'use the raw SVG host directly, not a redirecting repository-relative URL');
-      const local = src.slice(prefix.length);
-      assert.match(local, /^docs\/profile-planets\/art\/[a-f0-9]{12}\.svg$/);
+    const src=tagText.match(/\bsrc="([^"]+)"/)?.[1];
+    assert.ok(src?.startsWith(prefix));
+    const name=src.slice(prefix.length);
+    assert.match(tagText,/\balt="[^"]+"/);
+    assert.ok(fs.existsSync(path.join(root,'site/profile-assets',name)));
+    if(tagText.includes('alt="Full-width animated Repo Orrery"')) {
+      const version=/^orrery-([a-f0-9]{12})\.svg$/.exec(name)?.[1];
+      assert.ok(version);
       assert.match(tagText,/ismap="ismap"/);
-      assert.ok(fs.existsSync(path.join(root,local)));
-      const map = local.replace('/art/', '/click-maps/').replace(/\.svg$/, '.json');
-      assert.ok(fs.existsSync(path.join(root,map)));
-      assert.ok(md.includes('orrery-hit.html#' + path.basename(local, '.svg')));
-      continue;
-    }
-    assert.ok(src?.startsWith(`${cfg.assetBase}/`), `unexpected image source in ${tagText.slice(0, 80)}`);
-    assert.ok(built.includes(src.slice(cfg.assetBase.length + 1)), `${src} is not produced by scripts/build.mjs`);
-    assert.match(tagText, /\balt="[^"]+"/, `missing alt text: ${tagText.slice(0, 80)}`);
+      const map=JSON.parse(read(`docs/profile-planets/click-maps/${version}.json`));
+      assert.equal(map.artworkVersion,version);
+      assert.ok(md.includes('orrery-hit.html#'+version));
+      assert.equal(read('site/profile-assets/'+name),read(`docs/profile-planets/art/${version}.svg`));
+    } else names.push(name);
   }
-  for (const file of built.filter((f)=>f!=='instruments.svg')) assert.ok(md.includes(`/refs/heads/chronos/${file}`), `${file} is built but never shown`);
+  assert.deepEqual(names.sort(),built.sort());
 });
 
 const isAllowedConsultingLink = (file, url) => file === 'README.md' && url === 'https://roost.cash/consulting';

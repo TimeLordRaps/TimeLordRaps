@@ -24,7 +24,8 @@ export async function mirrorProfileAssets({root='.',source='dist',version}) {
     safeSVG(bytes,name);
     staged.push({name,bytes,sha256:createHash('sha256').update(bytes).digest('hex')});
   }
-  const clickMap = JSON.parse(await fs.readFile(map,'utf8'));
+  const mapBytes = await fs.readFile(map);
+  const clickMap = JSON.parse(mapBytes.toString('utf8'));
   if (clickMap.artworkVersion !== version || !Array.isArray(clickMap.planets)) throw Error('artwork/click-map mismatch');
   await fs.mkdir(target,{recursive:true});
   for (const {name,bytes} of staged) {
@@ -32,7 +33,11 @@ export async function mirrorProfileAssets({root='.',source='dist',version}) {
     await fs.writeFile(tmp,bytes);
     await fs.rename(tmp,path.join(target,name));
   }
-  const manifest = {schema:1,artworkVersion:version,assets:staged.map(({name,bytes,sha256})=>({name,bytes:bytes.length,sha256}))};
+  await fs.mkdir(path.join(target,'click-maps'),{recursive:true});
+  const mapName='click-maps/'+version+'.json';
+  await fs.writeFile(path.join(target,mapName+'.tmp'),mapBytes);
+  await fs.rename(path.join(target,mapName+'.tmp'),path.join(target,mapName));
+  const manifest = {schema:1,artworkVersion:version,clickMap:{name:mapName,bytes:mapBytes.length,sha256:createHash('sha256').update(mapBytes).digest('hex')},assets:staged.map(({name,bytes,sha256})=>({name,bytes:bytes.length,sha256}))};
   await fs.writeFile(path.join(target,'manifest.json.tmp'),JSON.stringify(manifest,null,2)+'\n');
   await fs.rename(path.join(target,'manifest.json.tmp'),path.join(target,'manifest.json'));
   return manifest;

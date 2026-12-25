@@ -39,12 +39,18 @@ export async function loadProfile() {
   throw new Error('no profile data available');
 }
 
-export function loadOrbitalWork(timeout = 2500, artworkVersion) {
+export async function loadOrbitalWork(timeout = 2500, artworkVersion) {
   if(artworkVersion && !/^[0-9a-f]{12}$/.test(artworkVersion)) return Promise.resolve(null);
   const file=artworkVersion ? `click-maps/${artworkVersion}.json` : 'orbit-data.json';
   const workUrl = `https://raw.githubusercontent.com/${CONFIG.login}/${CONFIG.login}/main/docs/profile-planets/${file}`;
-  return getJson(workUrl, timeout, (d) =>
-    !!d && Array.isArray(d.planets) && d.planets.length <= PLANET_LIMIT && d.planets.every(n=>typeof n==='string')
+  const validate = (d) =>
+    !!d && (!artworkVersion || d.artworkVersion===artworkVersion) && Array.isArray(d.planets) && d.planets.length <= PLANET_LIMIT && d.planets.every(n=>typeof n==='string')
     && d.linesByRepo && typeof d.linesByRepo==='object'
-    && (!d.sun || (typeof d.sun.name==='string' && Number.isSafeInteger(d.sun.lines) && d.sun.lines>0)));
+    && (!d.sun || (typeof d.sun.name==='string' && Number.isSafeInteger(d.sun.lines) && d.sun.lines>0));
+  if(artworkVersion) {
+    const local = new URL('../profile-assets/'+file, import.meta.url).href;
+    const data = await getJson(local, timeout, validate);
+    if(data) return data;
+  }
+  return getJson(workUrl, timeout, validate);
 }

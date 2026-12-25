@@ -49,3 +49,19 @@ test('mirror validates complete snapshot before publishing and preserves prior a
     assert.equal(await fs.readFile(target,'utf8'),old);
   } finally {await fs.rm(root,{recursive:true,force:true});}
 });
+
+test('delivery follows actual Camo image URL, binds canonical Pages origin and checks bytes',async()=>{
+  const pages='https://timelordraps.github.io/TimeLordRaps/profile-assets/';
+  const names=[...SCENES,'orrery-'+version+'.svg'];
+  const camo=names.map((n,i)=>`<img alt="fixture" src="https://camo.githubusercontent.com/${i}" data-canonical-src="${pages+n}">`).join('');
+  const requested=[];
+  const good=await checkDelivery({rounds:1,expectedOrigin:new URL(pages).origin,request:async url=>{
+    if(url.startsWith('https://github.com/'))return response(camo,200,'text/html');
+    requested.push(url); return response(svg);
+  }});
+  assert.equal(good.ok,true);
+  assert.equal(requested.length,7);
+  assert.ok(requested.every(u=>u.startsWith('https://camo.githubusercontent.com/')));
+  const wrong=await checkDelivery({rounds:1,expectedManifest:{assets:names.map(name=>({name,bytes:Buffer.byteLength(svg),sha256:'0'.repeat(64)}))},request:async url=>url.startsWith('https://github.com/')?response(camo,200,'text/html'):response(svg)});
+  assert.equal(wrong.ok,false);
+});

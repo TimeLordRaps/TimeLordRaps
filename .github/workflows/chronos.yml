@@ -1,6 +1,7 @@
 # Rebuilds the animated README images and the profile data, then publishes them to the
 # orphan `chronos` branch (a single commit, force-pushed). The README references the files
-# there through raw.githubusercontent.com, so the default branch never fills with churn.
+# there through raw.githubusercontent.com for the site data, while README images use
+# verified Pages mirrors to avoid intermittent raw CDN delivery failures.
 #
 # Optional: add a repository secret CHRONOS_TOKEN (a fine-grained or classic token with
 # read access to your profile) so private contributions count in the graph exactly as they
@@ -74,8 +75,9 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.CHRONOS_TOKEN || secrets.GITHUB_TOKEN }}
         run: |
-          node scripts/profile-orrery.mjs dist/data/profile.json --sun
-          git add README.md docs/profile-planets/
+          node scripts/publish-profile-assets.mjs promote
+          node scripts/publish-profile-assets.mjs stage
+          git add README.md docs/profile-planets/ site/profile-assets/
           if git diff --cached --quiet; then exit 0; fi
           git -c user.name='chronos[bot]' -c user.email='chronos-bot@users.noreply.github.com' commit -m 'Refresh profile repo planets'
           git push origin HEAD:refs/heads/main

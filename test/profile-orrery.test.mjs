@@ -47,6 +47,6 @@ test('the artwork limits active orbits to sixteen and scales the Sun by area', (
   assert.equal(orbitDisk(0,100),0);
   assert.equal((readme.match(/<img /g)??[]).length,1);
   assert.match(readme,/ismap="ismap"/);
-  assert.match(readme,/src="https:\/\/raw\.githubusercontent\.com\/TimeLordRaps\/TimeLordRaps\/refs\/heads\/main\/docs\/profile-planets\/art\/[a-f0-9]{12}\.svg"/);
+  assert.match(readme,/src="https:\/\/timelordraps\.github\.io\/TimeLordRaps\/profile-assets\/orrery-[a-f0-9]{12}\.svg"/);
   assert.match(readme,/<summary>Planet links and updates<\/summary>/);
 });

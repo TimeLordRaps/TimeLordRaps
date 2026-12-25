@@ -1,6 +1,6 @@
 <div align="center">
 
-<a href="https://timelordraps.github.io/TimeLordRaps/"><img src="https://raw.githubusercontent.com/TimeLordRaps/TimeLordRaps/refs/heads/chronos/banner.svg" width="830" alt="TIMELORD RAPS. Tyler Roost: independent researcher, systems architect and creative technologist. Auditable AI, formal tools, interactive media."></a>
+<a href="https://timelordraps.github.io/TimeLordRaps/"><img src="https://timelordraps.github.io/TimeLordRaps/profile-assets/banner.svg" width="830" alt="TIMELORD RAPS. Tyler Roost: independent researcher, systems architect and creative technologist. Auditable AI, formal tools, interactive media."></a>
 
 **TimeLord · Founder of VSTD Labs · Computational alchemist & meta-memetic systems architect**
 
@@ -8,15 +8,15 @@ I turn models into mechanisms, mechanisms into evidence, and evidence into reusa
 
 [Consulting](https://roost.cash/consulting): fixed-scope systems engineering, AI, and backtest audits.
 
-<a href="https://timelordraps.github.io/TimeLordRaps/"><img src="https://raw.githubusercontent.com/TimeLordRaps/TimeLordRaps/refs/heads/chronos/pill-enter.svg" height="36" alt="Enter the Chronosphere"></a>&nbsp; <a href="https://github.com/TimeLordRaps?tab=repositories"><img src="https://raw.githubusercontent.com/TimeLordRaps/TimeLordRaps/refs/heads/chronos/pill-repos.svg" height="36" alt="Repositories"></a>&nbsp; <a href="https://github.com/sponsors/TimeLordRaps"><img src="https://raw.githubusercontent.com/TimeLordRaps/TimeLordRaps/refs/heads/chronos/pill-sponsor.svg" height="36" alt="Sponsor"></a>&nbsp; <a href="https://soundcloud.com/timelordraps"><img src="https://raw.githubusercontent.com/TimeLordRaps/TimeLordRaps/refs/heads/chronos/pill-music.svg" height="36" alt="Music"></a>
+<a href="https://timelordraps.github.io/TimeLordRaps/"><img src="https://timelordraps.github.io/TimeLordRaps/profile-assets/pill-enter.svg" height="36" alt="Enter the Chronosphere"></a>&nbsp; <a href="https://github.com/TimeLordRaps?tab=repositories"><img src="https://timelordraps.github.io/TimeLordRaps/profile-assets/pill-repos.svg" height="36" alt="Repositories"></a>&nbsp; <a href="https://github.com/sponsors/TimeLordRaps"><img src="https://timelordraps.github.io/TimeLordRaps/profile-assets/pill-sponsor.svg" height="36" alt="Sponsor"></a>&nbsp; <a href="https://soundcloud.com/timelordraps"><img src="https://timelordraps.github.io/TimeLordRaps/profile-assets/pill-music.svg" height="36" alt="Music"></a>
 
-<a href="https://timelordraps.github.io/TimeLordRaps/"><img src="https://raw.githubusercontent.com/TimeLordRaps/TimeLordRaps/refs/heads/chronos/chronogrid.svg" width="830" alt="Chrono-grid contribution artwork"></a>
+<a href="https://timelordraps.github.io/TimeLordRaps/"><img src="https://timelordraps.github.io/TimeLordRaps/profile-assets/chronogrid.svg" width="830" alt="Chrono-grid contribution artwork"></a>
 
 ### 🪐 Repo Orrery
 
 <!-- profile-orrery:start -->
 
-<a href="https://timelordraps.github.io/TimeLordRaps/orrery-hit.html#85aceee64a40" title="Click the Sun or an orbit to open its repo"><img alt="Full-width animated Repo Orrery" src="https://raw.githubusercontent.com/TimeLordRaps/TimeLordRaps/refs/heads/main/docs/profile-planets/art/85aceee64a40.svg" width="830" ismap="ismap"></a>
+<a href="https://timelordraps.github.io/TimeLordRaps/orrery-hit.html#85aceee64a40" title="Click the Sun or an orbit to open its repo"><img alt="Full-width animated Repo Orrery" src="https://timelordraps.github.io/TimeLordRaps/profile-assets/orrery-85aceee64a40.svg" width="830" ismap="ismap"></a>
 
 <details>
 <summary>Planet links and updates</summary>
