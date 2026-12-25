@@ -51,7 +51,7 @@ export function renderProfileOrrery(readme, data, owner, linesByRepo, winner) {
   const file=`${DIR}/orrery.svg`;
   const sky=renderProfileSky({planets,winner,linesByRepo});
   const artworkVersion=versionOf(sky);
-  const image=`<a href="https://${owner.toLowerCase()}.github.io/${owner}/orrery-hit.html#${artworkVersion}" title="Click the Sun or an orbit to open its repo"><img alt="Full-width animated Repo Orrery" src="${DIR}/art/${artworkVersion}.svg" width="830" ismap="ismap"></a>`;
+  const image=`<a href="https://${owner.toLowerCase()}.github.io/${owner}/orrery-hit.html#${artworkVersion}" title="Click the Sun or an orbit to open its repo"><img alt="Full-width animated Repo Orrery" src="https://raw.githubusercontent.com/${owner}/${owner}/refs/heads/main/${DIR}/art/${artworkVersion}.svg" width="830" ismap="ismap"></a>`;
   const notes = planets.map((repo,i) => `- [${repo.name}](${repo.url}): ${describePlanet(repo,i+1,linesByRepo && Object.hasOwn(linesByRepo,repo.name) ? linesByRepo[repo.name] : null)}`);
   const stats='<details>\n<summary>Planet links and updates</summary>\n\n'+notes.join('\n')+'\n\n</details>';
   return { readme: readme.slice(0,start+FIRST.length)+'\n\n'+image+'\n\n'+stats+'\n\n'+readme.slice(end),files:new Map([[file,sky]]),artworkVersion };

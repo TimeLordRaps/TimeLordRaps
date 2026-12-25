@@ -16,7 +16,7 @@ I turn models into mechanisms, mechanisms into evidence, and evidence into reusa
 
 <!-- profile-orrery:start -->
 
-<a href="https://timelordraps.github.io/TimeLordRaps/orrery-hit.html#85aceee64a40" title="Click the Sun or an orbit to open its repo"><img alt="Full-width animated Repo Orrery" src="docs/profile-planets/art/85aceee64a40.svg" width="830" ismap="ismap"></a>
+<a href="https://timelordraps.github.io/TimeLordRaps/orrery-hit.html#85aceee64a40" title="Click the Sun or an orbit to open its repo"><img alt="Full-width animated Repo Orrery" src="https://raw.githubusercontent.com/TimeLordRaps/TimeLordRaps/refs/heads/main/docs/profile-planets/art/85aceee64a40.svg" width="830" ismap="ismap"></a>
 
 <details>
 <summary>Planet links and updates</summary>
