@@ -148,12 +148,23 @@ test('every image the README embeds is built, hosted on the chronos branch, and 
   for (const file of built.filter((f)=>f!=='instruments.svg')) assert.ok(md.includes(`/refs/heads/chronos/${file}`), `${file} is built but never shown`);
 });
 
+const isAllowedConsultingLink = (file, url) => file === 'README.md' && url === 'https://roost.cash/consulting';
+
+test('consulting exception permits only the exact README navigation link', () => {
+  assert.ok(isAllowedConsultingLink('README.md', 'https://roost.cash/consulting'));
+  for (const url of ['http://roost.cash/consulting', 'https://roost.cash/', 'https://roost.cash/consulting?x=1', 'https://roost.cash.evil.invalid/consulting', 'https://evil.invalid/consulting']) {
+    assert.equal(isAllowedConsultingLink('README.md', url), false);
+  }
+  assert.equal(isAllowedConsultingLink('site/index.html', 'https://roost.cash/consulting'), false);
+});
+
 test('README, site and workflows only mention hosts we expect', () => {
   const allowed = new Set(['github.com', 'raw.githubusercontent.com', 'soundcloud.com', 'huggingface.co', 'idle-superintelligence.com', `${cfg.login.toLowerCase()}.github.io`, 'www.w3.org']);
   const files = ['README.md', 'site/index.html', ...fs.readdirSync(path.join(root, 'site/js')).map((f) => `site/js/${f}`), ...fs.readdirSync(path.join(root, 'site/css')).map((f) => `site/css/${f}`)];
   for (const f of files) {
     for (const m of read(f).matchAll(/https?:\/\/[^\s)"'<>`\\]+/g)) {
-      assert.ok(allowed.has(new URL(m[0]).hostname), `${f} mentions ${m[0]}`);
+      // The owner's consulting link is a navigation-only README link, not a permitted asset host.
+      assert.ok(allowed.has(new URL(m[0]).hostname) || isAllowedConsultingLink(f, m[0]), `${f} mentions ${m[0]}`);
     }
   }
 });
