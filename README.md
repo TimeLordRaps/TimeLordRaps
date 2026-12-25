@@ -16,27 +16,27 @@ I turn models into mechanisms, mechanisms into evidence, and evidence into reusa
 
 <!-- profile-orrery:start -->
 
-<a href="https://timelordraps.github.io/TimeLordRaps/orrery-hit.html#feaf3ab9042c" title="Click the Sun or an orbit to open its repo"><img alt="Full-width animated Repo Orrery" src="docs/profile-planets/art/feaf3ab9042c.svg" width="830" ismap="ismap"></a>
+<a href="https://timelordraps.github.io/TimeLordRaps/orrery-hit.html#fd197b81a13b" title="Click the Sun or an orbit to open its repo"><img alt="Full-width animated Repo Orrery" src="docs/profile-planets/art/fd197b81a13b.svg" width="830" ismap="ismap"></a>
 
 <details>
 <summary>Planet links and updates</summary>
 
-- [open-embryology-sim](https://github.com/TimeLordRaps/open-embryology-sim): 1st most recently updated public repo · 523,076 lines changed in the past 30 days · Last updated Dec 19, 2026, 11:11 AM UTC
-- [ordinatics](https://github.com/TimeLordRaps/ordinatics): 2nd most recently updated public repo · 60 lines changed in the past 30 days · Last updated Dec 18, 2026, 1:23 PM UTC
-- [verifier](https://github.com/TimeLordRaps/verifier): 3rd most recently updated public repo · 987,596 lines changed in the past 30 days · Last updated Dec 18, 2026, 12:03 PM UTC
-- [hyperethics](https://github.com/TimeLordRaps/hyperethics): 4th most recently updated public repo · 3,090 lines changed in the past 30 days · Last updated Dec 18, 2026, 10:14 AM UTC
-- [hypermath](https://github.com/TimeLordRaps/hypermath): 5th most recently updated public repo · 780 lines changed in the past 30 days · Last updated Dec 18, 2026, 5:18 AM UTC
-- [cellgemma-plus](https://github.com/TimeLordRaps/cellgemma-plus): 6th most recently updated public repo · 51,744 lines changed in the past 30 days · Last updated Dec 15, 2026, 3:25 PM UTC
-- [mace-materials-sim](https://github.com/TimeLordRaps/mace-materials-sim): 7th most recently updated public repo · 5,496 lines changed in the past 30 days · Last updated Dec 15, 2026, 3:04 PM UTC
-- [esmfold2-simulator](https://github.com/TimeLordRaps/esmfold2-simulator): 8th most recently updated public repo · 13,806 lines changed in the past 30 days · Last updated Dec 15, 2026, 8:18 AM UTC
-- [universal-brain-sim](https://github.com/TimeLordRaps/universal-brain-sim): 9th most recently updated public repo · 15,759 lines changed in the past 30 days · Last updated Dec 15, 2026, 7:15 AM UTC
-- [lean4-explainer](https://github.com/TimeLordRaps/lean4-explainer): 10th most recently updated public repo · 98 lines changed in the past 30 days · Last updated Dec 14, 2026, 4:37 AM UTC
-- [race-to-walk-again](https://github.com/TimeLordRaps/race-to-walk-again): 11th most recently updated public repo · 147 lines changed in the past 30 days · Last updated Dec 13, 2026, 5:53 PM UTC
-- [.github](https://github.com/TimeLordRaps/.github): 12th most recently updated public repo · 3 lines changed in the past 30 days · Last updated Dec 7, 2026, 6:43 PM UTC
-- [idol.cpp](https://github.com/TimeLordRaps/idol.cpp): 13th most recently updated public repo · 3 lines changed in the past 30 days · Last updated Dec 7, 2026, 6:42 PM UTC
-- [hypertime](https://github.com/TimeLordRaps/hypertime): 14th most recently updated public repo · 53 lines changed in the past 30 days · Last updated Dec 7, 2026, 6:42 PM UTC
-- [hypersubjectivity](https://github.com/TimeLordRaps/hypersubjectivity): 15th most recently updated public repo · 3 lines changed in the past 30 days · Last updated Dec 7, 2026, 6:42 PM UTC
-- [hyperspace](https://github.com/TimeLordRaps/hyperspace): 16th most recently updated public repo · 33 lines changed in the past 30 days · Last updated Dec 7, 2026, 6:42 PM UTC
+- [open-embryology-sim](https://github.com/TimeLordRaps/open-embryology-sim): 1st most recently updated public repo · 551,288 lines changed in the past 30 days · Last updated Dec 23, 2026, 9:26 PM UTC
+- [hyperethics](https://github.com/TimeLordRaps/hyperethics): 2nd most recently updated public repo · 5,275 lines changed in the past 30 days · Last updated Dec 23, 2026, 5:51 AM UTC
+- [ordinatics](https://github.com/TimeLordRaps/ordinatics): 3rd most recently updated public repo · 60 lines changed in the past 30 days · Last updated Dec 21, 2026, 7:17 AM UTC
+- [times-colab-helpers](https://github.com/TimeLordRaps/times-colab-helpers): 4th most recently updated public repo · 251,672 lines changed in the past 30 days · Last updated Dec 21, 2026, 5:52 AM UTC
+- [verifier](https://github.com/TimeLordRaps/verifier): 5th most recently updated public repo · 987,596 lines changed in the past 30 days · Last updated Dec 18, 2026, 12:03 PM UTC
+- [hypermath](https://github.com/TimeLordRaps/hypermath): 6th most recently updated public repo · 780 lines changed in the past 30 days · Last updated Dec 18, 2026, 5:18 AM UTC
+- [cellgemma-plus](https://github.com/TimeLordRaps/cellgemma-plus): 7th most recently updated public repo · 51,744 lines changed in the past 30 days · Last updated Dec 15, 2026, 3:25 PM UTC
+- [mace-materials-sim](https://github.com/TimeLordRaps/mace-materials-sim): 8th most recently updated public repo · 5,496 lines changed in the past 30 days · Last updated Dec 15, 2026, 3:04 PM UTC
+- [esmfold2-simulator](https://github.com/TimeLordRaps/esmfold2-simulator): 9th most recently updated public repo · 13,806 lines changed in the past 30 days · Last updated Dec 15, 2026, 8:18 AM UTC
+- [universal-brain-sim](https://github.com/TimeLordRaps/universal-brain-sim): 10th most recently updated public repo · 15,759 lines changed in the past 30 days · Last updated Dec 15, 2026, 7:15 AM UTC
+- [lean4-explainer](https://github.com/TimeLordRaps/lean4-explainer): 11th most recently updated public repo · 98 lines changed in the past 30 days · Last updated Dec 14, 2026, 4:37 AM UTC
+- [race-to-walk-again](https://github.com/TimeLordRaps/race-to-walk-again): 12th most recently updated public repo · 147 lines changed in the past 30 days · Last updated Dec 13, 2026, 5:53 PM UTC
+- [.github](https://github.com/TimeLordRaps/.github): 13th most recently updated public repo · 3 lines changed in the past 30 days · Last updated Dec 7, 2026, 6:43 PM UTC
+- [idol.cpp](https://github.com/TimeLordRaps/idol.cpp): 14th most recently updated public repo · 3 lines changed in the past 30 days · Last updated Dec 7, 2026, 6:42 PM UTC
+- [hypertime](https://github.com/TimeLordRaps/hypertime): 15th most recently updated public repo · 53 lines changed in the past 30 days · Last updated Dec 7, 2026, 6:42 PM UTC
+- [hypersubjectivity](https://github.com/TimeLordRaps/hypersubjectivity): 16th most recently updated public repo · 3 lines changed in the past 30 days · Last updated Dec 7, 2026, 6:42 PM UTC
 
 </details>
 
@@ -49,7 +49,7 @@ I turn models into mechanisms, mechanisms into evidence, and evidence into reusa
 
 **Sun, most active over the past 30 days:** [verifier](https://github.com/TimeLordRaps/verifier) · 987,596 lines changed
 
-**Across public repos:** +1,159,911 additions / −510,601 deletions in the past 30 days.
+**Across public repos:** +1,188,829 additions / −763,782 deletions in the past 30 days.
 
 <!-- profile-sun:end -->
 
