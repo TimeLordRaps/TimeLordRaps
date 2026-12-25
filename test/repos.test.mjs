@@ -37,7 +37,7 @@ test('auto-discovers every public owned repo, including a new one beyond 100', a
 test('does not publish an incomplete inventory after a later-page failure', async () => {
   await assert.rejects(
     restRepos('TimeLordRaps', async url => url.searchParams.get('page') === '1'
-      ? reply([row('first')], true) : new Response(null, { status: 503 })),
+      ? reply([row('first')], true) : new Response(null, { status: 503 }), { sleep: async () => {} }),
     /HTTP 503 on page 2/,
   );
 });
@@ -47,3 +47,30 @@ test('rejects invalid responses and stops stalled pagination', async () => {
   await assert.rejects(restRepos('TimeLordRaps', async () => reply([row('repeated')], true)), /pagination stalled/);
 });
 
+
+test('workflow token uses the public user endpoint and still filters private or foreign rows', async () => {
+  const got = await restRepos('TimeLordRaps', async (url, options) => {
+    assert.equal(url.pathname, '/users/TimeLordRaps/repos');
+    assert.equal(new Headers(options.headers).get('authorization'), 'Bearer fixture-token');
+    assert.equal(options.redirect, 'error');
+    return reply([row('public-repo'), row('secret-fixture', { private: true, visibility: 'private' }),
+      row('internal-fixture', { visibility: 'internal' }), row('foreign-fixture', { owner: { login: 'other' } })]);
+  }, { publicToken: 'fixture-token' });
+  assert.deepEqual(got.map(r => r.name), ['public-repo']);
+});
+
+test('bounded rate-limit retry; permanent and long retry failures preserve old snapshot', async () => {
+  let attempts = 0;
+  const sleeps = [];
+  const got = await restRepos('TimeLordRaps', async () => ++attempts === 1
+    ? new Response(null, { status: 429, headers: { 'Retry-After': '1' } })
+    : reply([row('public-repo')]), { sleep: async ms => sleeps.push(ms) });
+  assert.equal(got.length, 1);
+  assert.deepEqual(sleeps, [1000]);
+  attempts = 0;
+  await assert.rejects(restRepos('TimeLordRaps', async () => {
+    attempts++;
+    return new Response(null, { status: 403, headers: { 'Retry-After': '600' } });
+  }, { sleep: async () => assert.fail('must not wait for hard limits') }), /HTTP 403/);
+  assert.equal(attempts, 1);
+});

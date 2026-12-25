@@ -116,18 +116,34 @@ export async function scrapeContributions(login) {
   return weeks;
 }
 
-// This public endpoint is intentionally unauthenticated. Never publish repo
-// inventory from an account token that might have private-repo access.
-export async function restRepos(login, request = fetch) {
+// Use only the dedicated workflow-scoped token for repository discovery.
+// Never use CHRONOS_TOKEN or the local account token for inventory. Even an
+// authenticated response must pass the explicit public/owner checks below.
+export async function restRepos(login, request = fetch, options = {}) {
+  const { publicToken = null, sleep = ms => new Promise(resolve => setTimeout(resolve, ms)) } = options;
+  const headers = { 'user-agent': 'chronosphere-build', accept: 'application/vnd.github+json' };
+  if (publicToken) headers.authorization = 'Bearer ' + publicToken;
   const owner = login.toLowerCase();
   const repos = new Map();
   for (let page = 1; ; page++) {
     const url = new URL('https://api.github.com/users/' + encodeURIComponent(login) + '/repos');
     url.search = new URLSearchParams({ type: 'owner', per_page: '100', sort: 'full_name', direction: 'asc', page: String(page) });
-    const res = await request(url, {
-      headers: { 'user-agent': 'chronosphere-build', accept: 'application/vnd.github+json' },
-      signal: AbortSignal.timeout(15000),
-    });
+    let res;
+    for (let attempt = 0; attempt < 3; attempt++) {
+      res = await request(url, {
+        headers,
+        redirect: 'error',
+        signal: AbortSignal.timeout(15000),
+      });
+      if (res.ok || attempt === 2) break;
+      const retryAfter = res.headers.get('retry-after');
+      const rateLimited = res.status === 429 || (res.status === 403 && retryAfter !== null);
+      if (!rateLimited && ![502, 503, 504].includes(res.status)) break;
+      const delay = retryAfter === null ? (attempt + 1) * 1000 : Number(retryAfter) * 1000;
+      // Do not burn minutes waiting on a hard limit. Preserve the last snapshot.
+      if (!Number.isFinite(delay) || delay < 0 || delay > 10000) break;
+      await sleep(delay);
+    }
     if (!res.ok) throw new Error('REST repos HTTP ' + res.status + ' on page ' + page);
     const entries = await res.json();
     if (!Array.isArray(entries) || entries.some((r) => !r || typeof r.name !== 'string' || !r.name || typeof r.private !== 'boolean' || typeof r.owner?.login !== 'string')) {
@@ -171,7 +187,7 @@ export async function fetchProfileData(login) {
       errors.push(String(e.message ?? e));
     }
   }
-  const [repos, fallbackWeeks] = await Promise.all([restRepos(login), data ? null : scrapeContributions(login)]);
+  const [repos, fallbackWeeks] = await Promise.all([restRepos(login, fetch, { publicToken: process.env.CHRONOS_PUBLIC_REPO_TOKEN || null }), data ? null : scrapeContributions(login)]);
   if (!data) {
     const weeks = fallbackWeeks;
     const total = weeks.flat().reduce((s, d) => s + d.c, 0);

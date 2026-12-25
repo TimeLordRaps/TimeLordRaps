@@ -50,6 +50,8 @@ jobs:
       - name: Build the scenes from live data
         env:
           GITHUB_TOKEN: ${{ secrets.CHRONOS_TOKEN || secrets.GITHUB_TOKEN }}
+          # Built-in, repository-scoped token only for the public repo inventory.
+          CHRONOS_PUBLIC_REPO_TOKEN: ${{ github.token }}
           # On a failed fetch, leave the last successful public snapshot intact.
         run: node scripts/build.mjs
 
