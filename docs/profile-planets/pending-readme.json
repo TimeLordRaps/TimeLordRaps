@@ -1,24 +1,24 @@
 {
   "schema": 1,
-  "version": "2b1a2ebece61",
+  "version": "70a88d2e026c",
   "manifest": {
     "schema": 1,
-    "artworkVersion": "2b1a2ebece61",
+    "artworkVersion": "70a88d2e026c",
     "clickMap": {
-      "name": "click-maps/2b1a2ebece61.json",
-      "bytes": 782,
-      "sha256": "0b9a9ebf77199613ba5eb12ebde321dc18669ed813d2c936b879ada2c436e028"
+      "name": "click-maps/70a88d2e026c.json",
+      "bytes": 781,
+      "sha256": "77261cd356c6c79c9ccc699c3882cd25a57478106504089b51b47f0113ec632d"
     },
     "assets": [
       {
         "name": "banner.svg",
         "bytes": 46142,
-        "sha256": "1bcc7cce6a70a8eb9708273a174dc80ce02310fb42f66446580ad155aae1475e"
+        "sha256": "b127b9d4f8dda1d2dd970e5947ea616d25a006f7bb309bca182e81941f31cd43"
       },
       {
         "name": "chronogrid.svg",
-        "bytes": 362850,
-        "sha256": "ccd977174eea6485aead73676d8f9187d265b21f2011f9756fd10b381a20f5c2"
+        "bytes": 337919,
+        "sha256": "423d1fd5e958c6df4a7095d4cfbd4c646cc51bac76a4a6bdc4f6cbedb594f189"
       },
       {
         "name": "pill-enter.svg",
@@ -41,14 +41,14 @@
         "sha256": "18743aceccd79642fa29dad20774ce507988855683ef66f931a53735b2500068"
       },
       {
-        "name": "orrery-2b1a2ebece61.svg",
-        "bytes": 29214,
-        "sha256": "2b1a2ebece6123ac6951ef894fd0748678884c81f3caaaa8691c6aa903892a43"
+        "name": "orrery-70a88d2e026c.svg",
+        "bytes": 29217,
+        "sha256": "70a88d2e026c52e301f6b07c588bf0018374c3ace51f5563bd888b5e39b300b2"
       }
     ]
   },
   "blocks": {
-    "profile-orrery": "\n\n<a href=\"https://timelordraps.github.io/TimeLordRaps/orrery-hit.html#2b1a2ebece61\" title=\"Click the Sun or an orbit to open its repo\"><img alt=\"Full-width animated Repo Orrery\" src=\"https://timelordraps.github.io/TimeLordRaps/profile-assets/orrery-2b1a2ebece61.svg\" width=\"830\" ismap=\"ismap\"></a>\n\n<details>\n<summary>Planet links and updates</summary>\n\n- [times-colab-helpers](https://github.com/TimeLordRaps/times-colab-helpers): 1st most recently updated public repo · 251,672 lines changed in the past 30 days · Last updated Dec 27, 2026, 10:09 AM UTC\n- [advanced-intellidynamics](https://github.com/TimeLordRaps/advanced-intellidynamics): 2nd most recently updated public repo · 46,075 lines changed in the past 30 days · Last updated Dec 26, 2026, 6:19 AM UTC\n- [intellidynamics](https://github.com/TimeLordRaps/intellidynamics): 3rd most recently updated public repo · 1,666 lines changed in the past 30 days · Last updated Dec 26, 2026, 6:18 AM UTC\n- [hyperintelligence](https://github.com/TimeLordRaps/hyperintelligence): 4th most recently updated public repo · 1,228 lines changed in the past 30 days · Last updated Dec 26, 2026, 6:18 AM UTC\n- [open-embryology-sim](https://github.com/TimeLordRaps/open-embryology-sim): 5th most recently updated public repo · 230,369 lines changed in the past 30 days · Last updated Dec 26, 2026, 1:00 AM UTC\n- [verifier](https://github.com/TimeLordRaps/verifier): 6th most recently updated public repo · 988,334 lines changed in the past 30 days · Last updated Dec 26, 2026, 12:36 AM UTC\n- [hyperethics](https://github.com/TimeLordRaps/hyperethics): 7th most recently updated public repo · 7,165 lines changed in the past 30 days · Last updated Dec 25, 2026, 9:56 PM UTC\n- [ordinatics](https://github.com/TimeLordRaps/ordinatics): 8th most recently updated public repo · 60 lines changed in the past 30 days · Last updated Dec 21, 2026, 7:17 AM UTC\n- [hypermath](https://github.com/TimeLordRaps/hypermath): 9th most recently updated public repo · 780 lines changed in the past 30 days · Last updated Dec 18, 2026, 5:18 AM UTC\n- [cellgemma-plus](https://github.com/TimeLordRaps/cellgemma-plus): 10th most recently updated public repo · 51,744 lines changed in the past 30 days · Last updated Dec 15, 2026, 3:25 PM UTC\n- [mace-materials-sim](https://github.com/TimeLordRaps/mace-materials-sim): 11th most recently updated public repo · 5,496 lines changed in the past 30 days · Last updated Dec 15, 2026, 3:04 PM UTC\n- [esmfold2-simulator](https://github.com/TimeLordRaps/esmfold2-simulator): 12th most recently updated public repo · 13,806 lines changed in the past 30 days · Last updated Dec 15, 2026, 8:18 AM UTC\n- [universal-brain-sim](https://github.com/TimeLordRaps/universal-brain-sim): 13th most recently updated public repo · 15,759 lines changed in the past 30 days · Last updated Dec 15, 2026, 7:15 AM UTC\n- [lean4-explainer](https://github.com/TimeLordRaps/lean4-explainer): 14th most recently updated public repo · 98 lines changed in the past 30 days · Last updated Dec 14, 2026, 4:37 AM UTC\n- [race-to-walk-again](https://github.com/TimeLordRaps/race-to-walk-again): 15th most recently updated public repo · 147 lines changed in the past 30 days · Last updated Dec 13, 2026, 5:53 PM UTC\n- [.github](https://github.com/TimeLordRaps/.github): 16th most recently updated public repo · 3 lines changed in the past 30 days · Last updated Dec 7, 2026, 6:43 PM UTC\n\n</details>\n\n",
-    "profile-sun": "\n\n**Sun, most active over the past 30 days:** [verifier](https://github.com/TimeLordRaps/verifier) · 988,334 lines changed\n\n**Across public repos:** +1,054,346 additions / −629,554 deletions in the past 30 days.\n\n"
+    "profile-orrery": "\n\n<a href=\"https://timelordraps.github.io/TimeLordRaps/orrery-hit.html#70a88d2e026c\" title=\"Click the Sun or an orbit to open its repo\"><img alt=\"Full-width animated Repo Orrery\" src=\"https://timelordraps.github.io/TimeLordRaps/profile-assets/orrery-70a88d2e026c.svg\" width=\"830\" ismap=\"ismap\"></a>\n\n<details>\n<summary>Planet links and updates</summary>\n\n- [universal-brain-sim](https://github.com/TimeLordRaps/universal-brain-sim): 1st most recently updated public repo · 8,871 lines changed in the past 30 days · Last updated Dec 28, 2026, 10:44 AM UTC\n- [open-embryology-sim](https://github.com/TimeLordRaps/open-embryology-sim): 2nd most recently updated public repo · 230,369 lines changed in the past 30 days · Last updated Dec 28, 2026, 7:45 AM UTC\n- [esmfold2-simulator](https://github.com/TimeLordRaps/esmfold2-simulator): 3rd most recently updated public repo · 13,806 lines changed in the past 30 days · Last updated Dec 28, 2026, 6:57 AM UTC\n- [times-colab-helpers](https://github.com/TimeLordRaps/times-colab-helpers): 4th most recently updated public repo · 251,672 lines changed in the past 30 days · Last updated Dec 27, 2026, 10:09 AM UTC\n- [advanced-intellidynamics](https://github.com/TimeLordRaps/advanced-intellidynamics): 5th most recently updated public repo · 46,075 lines changed in the past 30 days · Last updated Dec 26, 2026, 6:19 AM UTC\n- [intellidynamics](https://github.com/TimeLordRaps/intellidynamics): 6th most recently updated public repo · 1,666 lines changed in the past 30 days · Last updated Dec 26, 2026, 6:18 AM UTC\n- [hyperintelligence](https://github.com/TimeLordRaps/hyperintelligence): 7th most recently updated public repo · 1,228 lines changed in the past 30 days · Last updated Dec 26, 2026, 6:18 AM UTC\n- [verifier](https://github.com/TimeLordRaps/verifier): 8th most recently updated public repo · 988,334 lines changed in the past 30 days · Last updated Dec 26, 2026, 12:36 AM UTC\n- [hyperethics](https://github.com/TimeLordRaps/hyperethics): 9th most recently updated public repo · 7,165 lines changed in the past 30 days · Last updated Dec 25, 2026, 9:56 PM UTC\n- [ordinatics](https://github.com/TimeLordRaps/ordinatics): 10th most recently updated public repo · 60 lines changed in the past 30 days · Last updated Dec 21, 2026, 7:17 AM UTC\n- [hypermath](https://github.com/TimeLordRaps/hypermath): 11th most recently updated public repo · 780 lines changed in the past 30 days · Last updated Dec 18, 2026, 5:18 AM UTC\n- [cellgemma-plus](https://github.com/TimeLordRaps/cellgemma-plus): 12th most recently updated public repo · 51,744 lines changed in the past 30 days · Last updated Dec 15, 2026, 3:25 PM UTC\n- [mace-materials-sim](https://github.com/TimeLordRaps/mace-materials-sim): 13th most recently updated public repo · 5,496 lines changed in the past 30 days · Last updated Dec 15, 2026, 3:04 PM UTC\n- [lean4-explainer](https://github.com/TimeLordRaps/lean4-explainer): 14th most recently updated public repo · 98 lines changed in the past 30 days · Last updated Dec 14, 2026, 4:37 AM UTC\n- [race-to-walk-again](https://github.com/TimeLordRaps/race-to-walk-again): 15th most recently updated public repo · 147 lines changed in the past 30 days · Last updated Dec 13, 2026, 5:53 PM UTC\n- [.github](https://github.com/TimeLordRaps/.github): 16th most recently updated public repo · 3 lines changed in the past 30 days · Last updated Dec 7, 2026, 6:43 PM UTC\n\n</details>\n\n",
+    "profile-sun": "\n\n**Sun, most active over the past 30 days:** [verifier](https://github.com/TimeLordRaps/verifier) · 988,334 lines changed\n\n**Across public repos:** +1,046,960 additions / −629,538 deletions in the past 30 days.\n\n"
   }
 }
