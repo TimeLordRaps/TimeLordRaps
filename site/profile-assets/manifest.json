@@ -1,21 +1,21 @@
 {
   "schema": 1,
-  "artworkVersion": "5606be6c6eca",
+  "artworkVersion": "b1a84bfee437",
   "clickMap": {
-    "name": "click-maps/5606be6c6eca.json",
+    "name": "click-maps/b1a84bfee437.json",
     "bytes": 781,
-    "sha256": "1426e58a9cb91bca9d4dd5596843f2d55ae22f3a6517bb85ab4573162981f699"
+    "sha256": "069f136fe2a5eae5219ba60e6cba7a36ccaf929525dd0a49ee1efe468696cd09"
   },
   "assets": [
     {
       "name": "banner.svg",
       "bytes": 46143,
-      "sha256": "be6b6ca19c7a51638bb4f7418b9e7a503c61b0217c5d116943e3ad61e2cc7327"
+      "sha256": "1055e863230287f6f9216ae0b9a0f35cfd1058005b7e98f4c0bd25cbe05613b1"
     },
     {
       "name": "chronogrid.svg",
-      "bytes": 366610,
-      "sha256": "3da643f80fcd75d8eb100bd81d58bbfc2c8931b30c5d1e55f7c71ea182dab6c9"
+      "bytes": 351055,
+      "sha256": "d3a0185e15ca3d3c782d9bca8e677ac2d2c57985951990193d53b226a1003e21"
     },
     {
       "name": "pill-enter.svg",
@@ -38,9 +38,9 @@
       "sha256": "18743aceccd79642fa29dad20774ce507988855683ef66f931a53735b2500068"
     },
     {
-      "name": "orrery-5606be6c6eca.svg",
-      "bytes": 29219,
-      "sha256": "5606be6c6ecaf1361b5d02d1f86b6fd4a0aa2c2d94f1359847fdf33932c43914"
+      "name": "orrery-b1a84bfee437.svg",
+      "bytes": 29215,
+      "sha256": "b1a84bfee4374197015eb30fa4f3f78acb64dfc6a7debc3d6f0906ac3b10b9bc"
     }
   ]
 }
