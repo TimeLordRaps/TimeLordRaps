@@ -16,12 +16,12 @@ I turn models into mechanisms, mechanisms into evidence, and evidence into reusa
 
 <!-- profile-orrery:start -->
 
-<a href="https://timelordraps.github.io/TimeLordRaps/orrery-hit.html#5606be6c6eca" title="Click the Sun or an orbit to open its repo"><img alt="Full-width animated Repo Orrery" src="https://timelordraps.github.io/TimeLordRaps/profile-assets/orrery-5606be6c6eca.svg" width="830" ismap="ismap"></a>
+<a href="https://timelordraps.github.io/TimeLordRaps/orrery-hit.html#b1a84bfee437" title="Click the Sun or an orbit to open its repo"><img alt="Full-width animated Repo Orrery" src="https://timelordraps.github.io/TimeLordRaps/profile-assets/orrery-b1a84bfee437.svg" width="830" ismap="ismap"></a>
 
 <details>
 <summary>Planet links and updates</summary>
 
-- [verifier](https://github.com/TimeLordRaps/verifier): 1st most recently updated public repo · 988,334 lines changed in the past 30 days · Last updated Dec 28, 2026, 3:50 PM UTC
+- [verifier](https://github.com/TimeLordRaps/verifier): 1st most recently updated public repo · 990,309 lines changed in the past 30 days · Last updated Dec 30, 2026, 4:07 AM UTC
 - [universal-brain-sim](https://github.com/TimeLordRaps/universal-brain-sim): 2nd most recently updated public repo · 8,871 lines changed in the past 30 days · Last updated Dec 28, 2026, 10:44 AM UTC
 - [open-embryology-sim](https://github.com/TimeLordRaps/open-embryology-sim): 3rd most recently updated public repo · 230,369 lines changed in the past 30 days · Last updated Dec 28, 2026, 7:45 AM UTC
 - [esmfold2-simulator](https://github.com/TimeLordRaps/esmfold2-simulator): 4th most recently updated public repo · 13,806 lines changed in the past 30 days · Last updated Dec 28, 2026, 6:57 AM UTC
@@ -47,9 +47,9 @@ I turn models into mechanisms, mechanisms into evidence, and evidence into reusa
 
 <!-- profile-sun:start -->
 
-**Sun, most active over the past 30 days:** [verifier](https://github.com/TimeLordRaps/verifier) · 988,334 lines changed
+**Sun, most active over the past 30 days:** [verifier](https://github.com/TimeLordRaps/verifier) · 990,309 lines changed
 
-**Across public repos:** +983,180 additions / −629,015 deletions in the past 30 days.
+**Across public repos:** +984,879 additions / −629,291 deletions in the past 30 days.
 
 <!-- profile-sun:end -->
 

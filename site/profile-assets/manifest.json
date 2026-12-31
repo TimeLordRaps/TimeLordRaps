@@ -10,12 +10,12 @@
     {
       "name": "banner.svg",
       "bytes": 46143,
-      "sha256": "1055e863230287f6f9216ae0b9a0f35cfd1058005b7e98f4c0bd25cbe05613b1"
+      "sha256": "ff5f10bd4bc171b30732bde7ee8cf905a4d16c18bf16dc41e8872a889f0ef506"
     },
     {
       "name": "chronogrid.svg",
-      "bytes": 351055,
-      "sha256": "d3a0185e15ca3d3c782d9bca8e677ac2d2c57985951990193d53b226a1003e21"
+      "bytes": 367124,
+      "sha256": "24f2ff1ca5822509431f98f94fd54a07d4d8402272eb6c89c61ad58f39937a05"
     },
     {
       "name": "pill-enter.svg",
