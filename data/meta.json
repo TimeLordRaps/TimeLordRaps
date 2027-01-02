@@ -1,0 +1,47 @@
+{
+  "generatedAt": "2027-01-02T15:17:59.240Z",
+  "source": "graphql",
+  "scenes": {
+    "chronogrid": {
+      "time": "07:17",
+      "rally": {
+        "seed": 1032,
+        "hits": 8,
+        "score": [
+          0,
+          1
+        ]
+      },
+      "cube": {
+        "stickers": 40,
+        "fromCells": 27,
+        "absorbed": 92,
+        "formedAt": 10.697692307692307,
+        "scrambleStart": 11.197692307692307,
+        "scrambleEnd": 13.177692307692313,
+        "solveStart": 14.377692307692312,
+        "solvedAt": 21.413692307692305,
+        "scramble": "U F2 U F' U R U' F U2",
+        "solution": "U2 F' U R' U' F U' F2 U'",
+        "contributions": 586
+      }
+    },
+    "banner": {
+      "latestPush": "2027-01-01T15:18:33Z"
+    },
+    "instruments": {
+      "clocks": {
+        "zones": [
+          "home",
+          "nyc",
+          "london",
+          "delhi",
+          "tokyo",
+          "sydney"
+        ],
+        "at": "07:17"
+      }
+    },
+    "pills": null
+  }
+}
